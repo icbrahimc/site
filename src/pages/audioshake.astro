@@ -1,0 +1,11 @@
+---
+import Layout from '../layouts/Layout.astro';
+import CompanyPage from '../components/CompanyPage.astro';
+import { experience } from '../data/works';
+
+const company: any = experience.find((c: any) => c.org === 'Audioshake');
+---
+
+<Layout title="Audioshake | I Conteh" description="Audioshake — what I built there." nav={false}>
+  <CompanyPage company={company} />
+</Layout>

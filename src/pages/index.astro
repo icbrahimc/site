@@ -1,21 +1,29 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Footer from '../components/Footer.astro';
+import { experience, personalProjects, internships } from '../data/works';
 
 // Set to a path under /public (e.g. '/media/portrait.jpg') to show a portrait.
 const portrait: string | null = null;
 
-const selected = [
-  { label: 'Present', heading: 'Audioshake, Software Engineer', body: 'Helping separate sound for humans and machines.', accent: true },
-  { label: 'Aug 2018 – May 2021', heading: 'YouTube, Software Engineer', body: 'Software engineer on YouTube Music search and voice.' },
-];
+// Every org from the works page, flattened into one top-to-bottom list.
+const works = [...experience, ...personalProjects, ...internships];
+
+/**
+ * Fallback square mark for rows whose org has no `icon` in works.ts. The
+ * initial sits in the same 22px slot as a real mark, so the list keeps one
+ * rhythm down its right edge either way.
+ */
+function initials(org: string) {
+  return (org.match(/[A-Za-z]/)?.[0] ?? '').toUpperCase();
+}
 ---
 
-<Layout current="home">
-  <main class="flex flex-col gap-24 px-5 md:gap-[180px] md:px-[50px]">
-    <section class="grid grid-cols-12 gap-x-5 pt-[120px] md:pt-[130px]">
-      <div class:list={['flex max-w-[560px] flex-col gap-12', portrait ? 'col-span-12 md:col-span-6' : 'col-span-12']}>
-        <h1 class="title">Hi, I&apos;m Ibrahim. I&apos;m currently a{' '}<a class="underline decoration-2 underline-offset-[6px]" href="https://github.com/icbrahimc" target="_blank" rel="noopener noreferrer">software engineer</a>{' '}at{' '}<a class="underline decoration-2 underline-offset-[6px]" href="https://www.audioshake.ai/" target="_blank" rel="noopener noreferrer">Audioshake</a>.</h1>
+<Layout current="home" nav={false}>
+  <main class="mx-auto flex w-full max-w-[620px] flex-col gap-20 px-6 md:gap-28 md:px-0">
+    <section class="grid grid-cols-12 gap-x-5 pt-20 md:pt-28">
+      <div class:list={['flex flex-col gap-3.5', portrait ? 'col-span-12 md:col-span-6' : 'col-span-12']}>
+        <h1 class="body-copy">Hi, I&apos;m Ibrahim. I&apos;m currently a{' '}<a class="underline underline-offset-4" href="https://github.com/icbrahimc" target="_blank" rel="noopener noreferrer">software engineer</a>{' '}at{' '}<a class="underline underline-offset-4" href="https://www.audioshake.ai/" target="_blank" rel="noopener noreferrer">Audioshake</a>.</h1>
         <div class="flex flex-col gap-3.5 body-copy">
           <p>Helping separate sound for humans and machines.</p>
           <p>I also spin vinyl and play beats from time to time</p>
@@ -26,36 +34,114 @@ const selected = [
       )}
     </section>
 
-    <section aria-labelledby="selected-heading" class="flex flex-col gap-10 md:gap-14">
-      <h2 id="selected-heading" class="label">Selected work</h2>
-      <div class="grid grid-cols-12 gap-x-5 gap-y-14 md:gap-y-24">
-        {selected.map((item) => (
-          <div class="col-span-12 grid grid-cols-[96px_minmax(0,1fr)] items-start gap-x-4 md:col-span-6 md:grid-cols-[200px_minmax(0,1fr)] md:gap-x-5">
-            <p class="label flex items-baseline gap-2">
-              {item.accent && <span aria-hidden="true" class="inline-block size-2 bg-accent" />}
-              {item.label}
-            </p>
-            <div class="flex max-w-[440px] flex-col gap-2.5">
-              <p class="font-medium uppercase">{item.heading}</p>
-              <p class="body-copy">{item.body}</p>
+    <section aria-labelledby="works-heading" class="flex flex-col gap-8">
+      <h2 id="works-heading" class="sr-only">Works</h2>
+
+      <ul class="flex flex-col gap-5">
+        {works.map((company: any) => (
+          <li class="flex flex-col gap-1">
+            <div class="flex items-center justify-between gap-4">
+              {company.page ? (
+                <a class="underline underline-offset-4" href={company.page}>{company.org}</a>
+              ) : company.link ? (
+                <a class="underline underline-offset-4" href={company.link} target="_blank" rel="noopener noreferrer">{company.org}</a>
+              ) : (
+                <span>{company.org}</span>
+              )}
+              {company.icon ? (
+                <img
+                  aria-hidden="true"
+                  alt=""
+                  loading="lazy"
+                  src={company.icon}
+                  class="size-[22px] shrink-0 rounded-[5px] object-cover"
+                />
+              ) : (
+                <span
+                  aria-hidden="true"
+                  class="flex size-[22px] shrink-0 items-center justify-center rounded-[5px] bg-placeholder font-mono text-[10px] text-muted"
+                >
+                  {initials(company.org)}
+                </span>
+              )}
             </div>
-          </div>
+            {company.roles.map((role: any) => (
+              role.projects?.length || role.details?.length ? (
+                <details class="group">
+                  <summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 text-muted [&::-webkit-details-marker]:hidden">
+                    <span class="flex items-baseline gap-1.5">
+                      <span class="inline-block w-[7px] shrink-0 transition-transform duration-150 group-open:rotate-90">&rsaquo;</span>
+                      {role.role}
+                    </span>
+                    <span class="shrink-0 whitespace-nowrap">{role.period}</span>
+                  </summary>
+                  {role.projects?.length > 0 && (
+                  <p class="label mt-2.5 pl-[20px]">Feature contributions</p>
+                  )}
+                  {role.projects?.length > 0 && (
+                  <ul class="mt-1.5 mb-1 flex flex-col gap-1.5 pl-[20px]">
+                    {role.projects.map((item: any) => (
+                      <li>
+                        {item.subitems?.length ? (
+                          <details class="group/sub">
+                            <summary class="flex cursor-pointer list-none items-baseline gap-1.5 [&::-webkit-details-marker]:hidden">
+                              <span class="inline-block w-[7px] shrink-0 text-muted transition-transform duration-150 group-open/sub:rotate-90">&rsaquo;</span>
+                              <span>{item.text}</span>
+                            </summary>
+                            <ul class="mt-1.5 flex flex-col gap-1.5 pl-[13px]">
+                              {item.subitems.map((sub: any) => (
+                                <li>{sub.text}</li>
+                              ))}
+                            </ul>
+                          </details>
+                        ) : typeof item === 'string' ? (
+                          item
+                        ) : item.link ? (
+                          <a class="underline underline-offset-[3px]" href={item.link} target="_blank" rel="noopener noreferrer">{item.text}</a>
+                        ) : (
+                          item.text
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                  )}
+                  {role.details?.length > 0 && (
+                    <>
+                      <p class="label mt-5 pl-[20px]">Details</p>
+                      <ul class="mt-1.5 mb-1 flex flex-col gap-1.5 pl-[20px]">
+                        {role.details.map((item: any) => (
+                          <li>
+                            {typeof item === 'string' ? (
+                              item
+                            ) : item.link ? (
+                              <a class="underline underline-offset-[3px]" href={item.link} target="_blank" rel="noopener noreferrer">{item.text}</a>
+                            ) : (
+                              item.text
+                            )}
+                          </li>
+                        ))}
+                      </ul>
+                    </>
+                  )}
+                </details>
+              ) : (
+                <div class="flex items-baseline justify-between gap-4 text-muted">
+                  <span class="flex items-baseline gap-1.5">
+                    <span aria-hidden="true" class="inline-block w-[7px] shrink-0" />
+                    {role.role}
+                  </span>
+                  <span class="shrink-0 whitespace-nowrap">{role.period}</span>
+                </div>
+              )
+            ))}
+          </li>
         ))}
-        <div class="col-span-12 grid grid-cols-[96px_minmax(0,1fr)] items-start gap-x-4 md:col-span-6 md:grid-cols-[200px_minmax(0,1fr)] md:gap-x-5">
-          <p class="label">All</p>
-          <div class="flex max-w-[440px] flex-col gap-2.5">
-            <p class="font-medium uppercase"><a class="link-row underline underline-offset-4" href="/works">Works →</a></p>
-            <p class="body-copy">Experience, internships and personal projects.</p>
-          </div>
-        </div>
-        <div class="col-span-12 grid grid-cols-[96px_minmax(0,1fr)] items-start gap-x-4 md:col-span-6 md:grid-cols-[200px_minmax(0,1fr)] md:gap-x-5">
-          <p class="label">Case studies</p>
-          <div class="flex max-w-[440px] flex-col gap-2.5">
-            <p class="font-medium uppercase"><a class="link-row underline underline-offset-4" href="/portfolio">Portfolio →</a></p>
-            <p class="body-copy">Selected projects and how they came together.</p>
-          </div>
-        </div>
-      </div>
+      </ul>
+
+      <p class="flex flex-wrap items-center gap-x-5">
+        <a class="link-row underline underline-offset-4" href="/works">Works &rarr;</a>
+        <a class="link-row underline underline-offset-4" href="/portfolio">Portfolio &rarr;</a>
+      </p>
     </section>
 
     <Footer />

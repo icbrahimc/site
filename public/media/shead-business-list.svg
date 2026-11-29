@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" width="480" height="480" role="img" aria-label="The Shea'd business list spreadsheet with business names redacted: 393 businesses total, 339 food and drinks, 27 retail, 14 beauty and grooming, 13 wellness.">
+  <style>
+    .mono { font-family: ui-monospace, Menlo, Consolas, monospace; }
+    .lbl  { font-size: 10px; letter-spacing: 1.6px; fill: #5c594f; }
+    .val  { font-size: 12px; fill: #1c1b17; }
+    .cnt  { font-size: 11px; fill: #1c1b17; }
+  </style>
+
+  <!-- paper -->
+  <rect width="480" height="480" fill="#ffffff" />
+
+  <!-- filename -->
+  <text class="mono lbl" x="24" y="30">SHEAD — SHEET1.CSV</text>
+  <line x1="24" y1="42" x2="456" y2="42" stroke="#5c594f" stroke-opacity="0.35" />
+
+  <!-- column headers -->
+  <text class="mono lbl" x="24" y="62">NAME</text>
+  <text class="mono lbl" x="250" y="62">CITY</text>
+
+  <!-- rows: name redacted, city real -->
+  <g fill="#1c1b17" fill-opacity="0.78">
+    <rect x="24" y="73" width="138" height="11" rx="1.5" />
+    <rect x="24" y="91" width="96"  height="11" rx="1.5" />
+    <rect x="24" y="109" width="157" height="11" rx="1.5" />
+    <rect x="24" y="127" width="112" height="11" rx="1.5" />
+    <rect x="24" y="145" width="74"  height="11" rx="1.5" />
+    <rect x="24" y="163" width="146" height="11" rx="1.5" />
+    <rect x="24" y="181" width="88"  height="11" rx="1.5" />
+    <rect x="24" y="199" width="125" height="11" rx="1.5" />
+    <rect x="24" y="217" width="104" height="11" rx="1.5" />
+    <rect x="24" y="235" width="163" height="11" rx="1.5" />
+    <rect x="24" y="253" width="81"  height="11" rx="1.5" />
+    <rect x="24" y="271" width="133" height="11" rx="1.5" />
+    <rect x="24" y="289" width="99"  height="11" rx="1.5" />
+  </g>
+  <g class="mono val">
+    <text x="250" y="83">Oakland</text>
+    <text x="250" y="101">Oakland</text>
+    <text x="250" y="119">San Francisco</text>
+    <text x="250" y="137">Oakland</text>
+    <text x="250" y="155">Berkeley</text>
+    <text x="250" y="173">Oakland</text>
+    <text x="250" y="191">San Jose</text>
+    <text x="250" y="209">Oakland</text>
+    <text x="250" y="227">San Francisco</text>
+    <text x="250" y="245">Vallejo</text>
+    <text x="250" y="263">Oakland</text>
+    <text x="250" y="281">Hayward</text>
+    <text x="250" y="299">Berkeley</text>
+  </g>
+
+  <!-- continues -->
+  <g fill="#5c594f" fill-opacity="0.55">
+    <circle cx="29" cy="315" r="1.6" />
+    <circle cx="29" cy="322" r="1.6" />
+    <circle cx="29" cy="329" r="1.6" />
+  </g>
+
+  <line x1="24" y1="348" x2="456" y2="348" stroke="#5c594f" stroke-opacity="0.35" />
+
+  <!-- headline count -->
+  <text class="mono" x="24" y="412" font-size="62" font-weight="700" fill="#b3321b">393</text>
+  <text class="mono lbl" x="24" y="436">BUSINESSES</text>
+
+  <!-- category breakdown -->
+  <g class="mono cnt">
+    <text x="296" y="378" text-anchor="end">339</text>
+    <text x="306" y="378">FOOD AND DRINKS</text>
+    <text x="296" y="399" text-anchor="end">27</text>
+    <text x="306" y="399">RETAIL</text>
+    <text x="296" y="420" text-anchor="end">14</text>
+    <text x="306" y="420">BEAUTY AND GROOMING</text>
+    <text x="296" y="441" text-anchor="end">13</text>
+    <text x="306" y="441">WELLNESS</text>
+  </g>
+</svg>

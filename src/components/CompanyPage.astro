@@ -1,0 +1,184 @@
+---
+import Footer from './Footer.astro';
+
+interface Props {
+  /** An org entry from src/data/works.ts. */
+  company: any;
+  /** Display name, where it differs from the org name (e.g. YouTube Music). */
+  title?: string;
+}
+
+const { company, title } = Astro.props;
+
+const heading = title ?? company?.org;
+const role: any = company?.roles?.[0];
+
+type Slide = { src: string; label: string; feature: string };
+
+// Every feature on the role, with its imagery flattened into carousel slides.
+// Features without imagery still list, they just have no slides.
+const features = (role?.projects ?? []).map((item: any) => {
+  const name = typeof item === 'string' ? item : item.text;
+  const slides: Slide[] = [];
+  const walk = (node: any) => {
+    if (!node || typeof node === 'string') return;
+    if (node.video) slides.push({ src: node.video, label: node.videoLabel ?? name, feature: name });
+    (node.videos ?? []).forEach((v: any) => slides.push({ ...v, feature: name }));
+    (node.subitems ?? []).forEach(walk);
+  };
+  walk(item);
+  return { name, slides, subitems: (item.subitems ?? []).map((s: any) => s.text) };
+});
+
+const slides: Slide[] = features.flatMap((f: any) => f.slides);
+
+// First slide index for each feature, so the feature list can drive the carousel.
+const jumpIndex = new Map<string, number>();
+slides.forEach((s, i) => {
+  if (!jumpIndex.has(s.feature)) jumpIndex.set(s.feature, i);
+});
+
+/** Bare host, for linking out to the company site. */
+const host = company?.link ? new URL(company.link).hostname.replace(/^www\./, '') : null;
+---
+
+<main class="mx-auto flex w-full max-w-[860px] flex-col gap-16 px-6 pb-24 md:px-10">
+  <div class="flex flex-col gap-6 pt-20 md:pt-24">
+    <a class="link-row label no-underline" href="/">&larr; Home</a>
+    <div class="flex flex-col gap-3.5">
+      <h1 class="text-[28px] leading-tight md:text-[34px]">{heading}</h1>
+      <p class="flex flex-wrap items-baseline gap-x-3 text-muted">
+        <span>{role?.role}</span>
+        <span aria-hidden="true">&middot;</span>
+        <span>{role?.period}</span>
+        {host && (
+          <>
+            <span aria-hidden="true">&middot;</span>
+            <a class="underline underline-offset-4" href={company.link} target="_blank" rel="noopener noreferrer">{host}</a>
+          </>
+        )}
+      </p>
+      {role?.description && <p class="max-w-[520px]">{role.description}</p>}
+    </div>
+  </div>
+
+  {slides.length > 0 && (
+    <section aria-label="Images" class="flex flex-col gap-3">
+      <div id="carousel" class="relative overflow-hidden">
+        <div id="track" class="flex transition-transform duration-300 ease-out">
+          {slides.map((slide) => (
+            <div class="flex h-[300px] w-full shrink-0 items-center justify-center p-5 md:h-[460px]">
+              <img class="max-h-full max-w-full object-contain" src={slide.src} alt={slide.label} loading="lazy" />
+            </div>
+          ))}
+        </div>
+
+        <button
+          type="button"
+          id="prev"
+          aria-label="Previous image"
+          class="absolute top-1/2 left-0 -translate-y-1/2 cursor-pointer rounded-full border border-placeholder bg-background px-3 py-1 text-2xl leading-none"
+        >&lsaquo;</button>
+        <button
+          type="button"
+          id="next"
+          aria-label="Next image"
+          class="absolute top-1/2 right-0 -translate-y-1/2 cursor-pointer rounded-full border border-placeholder bg-background px-3 py-1 text-2xl leading-none"
+        >&rsaquo;</button>
+      </div>
+
+      <div class="flex items-baseline justify-between gap-4">
+        <p class="label"><span id="caption-feature" /> &mdash; <span id="caption-label" /></p>
+        <p class="label shrink-0 tabular-nums"><span id="counter" />/{slides.length}</p>
+      </div>
+    </section>
+  )}
+
+  <section aria-labelledby="features-heading" class="flex flex-col gap-5">
+    <h2 id="features-heading" class="label">Features</h2>
+    <ul class="flex flex-col gap-4">
+      {features.map((feature: any) => (
+        <li class="flex flex-col gap-1">
+          {jumpIndex.has(feature.name) ? (
+            <button
+              type="button"
+              class="feature-jump cursor-pointer text-left underline underline-offset-4"
+              data-index={jumpIndex.get(feature.name)}
+            >
+              {feature.name}
+            </button>
+          ) : (
+            <span>{feature.name}</span>
+          )}
+          {feature.subitems.length > 0 && (
+            <p class="text-muted">{feature.subitems.join(', ')}</p>
+          )}
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  {role?.details?.length > 0 && (
+    <section aria-labelledby="details-heading" class="flex flex-col gap-5">
+      <h2 id="details-heading" class="label">Details</h2>
+      <ul class="flex flex-col gap-4">
+        {role.details.map((item: any) => (
+          <li>
+            {typeof item === 'string' ? (
+              item
+            ) : item.link ? (
+              <a class="underline underline-offset-4" href={item.link} target="_blank" rel="noopener noreferrer">{item.text}</a>
+            ) : (
+              item.text
+            )}
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  <Footer />
+</main>
+
+<script is:inline define:vars={{ slides }}>
+  const track = document.getElementById('track');
+  const prev = document.getElementById('prev');
+  const next = document.getElementById('next');
+  const counter = document.getElementById('counter');
+  const captionFeature = document.getElementById('caption-feature');
+  const captionLabel = document.getElementById('caption-label');
+
+  if (track && slides.length) {
+    let index = 0;
+
+    const render = () => {
+      track.style.transform = `translateX(-${index * 100}%)`;
+      if (counter) counter.textContent = String(index + 1);
+      if (captionFeature) captionFeature.textContent = slides[index].feature;
+      if (captionLabel) captionLabel.textContent = slides[index].label;
+    };
+
+    const step = (delta) => {
+      index = (index + delta + slides.length) % slides.length;
+      render();
+    };
+
+    prev?.addEventListener('click', () => step(-1));
+    next?.addEventListener('click', () => step(1));
+
+    document.querySelectorAll('.feature-jump').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        index = Number(btn.getAttribute('data-index')) || 0;
+        render();
+        document.getElementById('carousel')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') step(-1);
+      if (e.key === 'ArrowRight') step(1);
+    });
+
+    render();
+  }
+</script>

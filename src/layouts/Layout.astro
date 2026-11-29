@@ -1,17 +1,21 @@
 ---
 import '../styles/global.css';
 import Nav from '../components/Nav.astro';
+import ThemeToggle from '../components/ThemeToggle.astro';
 
 interface Props {
   title?: string;
   description?: string;
   current?: 'home' | 'works' | 'portfolio';
+  /** Set false to drop the primary nav (the home page carries its own links). */
+  nav?: boolean;
 }
 
 const {
   title = 'I Conteh',
   description = 'I Conteh. Developer.',
   current,
+  nav = true,
 } = Astro.props;
 ---
 
@@ -19,6 +23,12 @@ const {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      try {
+        const t = localStorage.getItem('theme');
+        if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+      } catch {}
+    </script>
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -27,7 +37,8 @@ const {
     <meta name="description" content={description} />
   </head>
   <body class="v2 relative antialiased">
-    <Nav current={current} />
+    {nav && <Nav current={current} />}
     <slot />
+    <ThemeToggle />
   </body>
 </html>

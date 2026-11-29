@@ -2,198 +2,28 @@
 import Layout from '../layouts/Layout.astro';
 import Footer from '../components/Footer.astro';
 import { resumeHref } from '../data/site';
-
-// Set `icon` to a path under /public/icons/<name>.svg to tag an org with its
-// icon. Falls back to initials until then.
-const experience = [
-  {
-    org: 'AudioShakeAI',
-    link: 'https://www.audioshake.ai/',
-    icon: null,
-    roles: [
-      {
-        role: 'Software Engineer',
-        period: 'Present',
-        description: 'Helping separate sound for humans and machines.',
-        projects: [
-          {
-            text: 'Designed and implemented v1 of the AudioShake API',
-          },
-          'Designed and implemented a credit/invoicing system, built on Stripe, that let clients sign up, buy credits, and start using the API immediately — replacing a manual process where clients needed a first-party client or had to request tokens directly from us',
-          {
-            text: "Designed and implemented embeddable iframe widgets that let non-developer clients host AudioShake's tech on their own site — detecting audio URLs from host page elements, polling the API for processing progress, and zipping up the resulting stems",
-            subitems: [
-              {
-                text: 'Lyrics widget',
-                videos: [{ src: '/media/lyrics-widget-demo.png', label: 'Lyrics widget' }],
-              },
-            ],
-          },
-          {
-            text: 'Implemented the AudioShake Python library and CLI, distributed via PyPI',
-            link: 'https://pypi.org/project/audioshake/',
-          },
-          'Implemented and launched a devrel documentation site that includes information about API, widgets, and other products',
-          'Maintained and improved core client infrastructure — Node.js/TypeScript services, containerized and scaled via AWS ELB, backed by S3 and RDS',
-          'Designed and implemented a content-blocking microservice to prevent clients from uploading and splitting copyrighted content',
-          {
-            text: "Supported and maintained AudioShake's first-party client websites — a Ruby on Rails app and a TypeScript site",
-            subitems: [
-              {
-                text: 'Live',
-                videos: [{ src: '/media/live-site-demo.png', label: 'Live' }],
-              },
-              {
-                text: 'Indie',
-                videos: [
-                  { src: '/media/indie-site-demo.png', label: 'Indie' },
-                  { src: '/media/indie-project-demo.png', label: 'Indie — project view' },
-                ],
-              },
-            ],
-          },
-        ],
-      },
-    ],
-  },
-  {
-    org: 'YouTube',
-    link: null,
-    icon: '/icons/youtube.svg',
-    roles: [
-      {
-        role: 'Software Engineer',
-        period: 'Aug 2018 - May 2021',
-        description: 'Software engineer on YouTube Music search and voice.',
-        projects: [
-          'Implemented voice search and introduced it to the YouTube Music iOS app',
-          'Designed and implemented music search cards',
-          {
-            text: "Hooked up YouTube's search suggest service (prefix/fuzzy matching combined with YouTube's algorithmic boosting) on the backend and built the client-side UI, letting users play songs and navigate to album/artist pages directly from the search bar context",
-            videos: [
-              { src: '/media/search-suggest-demo.gif', label: 'Search suggest demo' },
-              { src: '/media/last-10-search-demo.gif', label: 'Last 10 search entities demo' },
-            ],
-          },
-          {
-            text: "Implemented Google Music/YouTube Music library search — fuzzy matching against a client's personal uploads and saved songs — supporting the Google Play Music sunset; still a feature in the app today",
-            video: '/media/library-search-demo.gif',
-            videoLabel: 'Library search demo',
-          },
-        ],
-      },
-    ],
-  },
-];
-
-const personalProjects = [
-  {
-    org: "Shea'd",
-    link: null,
-    icon: null,
-    roles: [
-      {
-        role: 'iOS Application',
-        period: 'Mar 2019 – Mar 2021',
-        description: 'iOS app helping people find black-owned businesses in the Bay Area.',
-        projects: [
-          {
-            text: 'Won the Black Ambition Prize',
-            link: 'https://blackambitionprize.com/prize_winners/shead/',
-          },
-          {
-            text: 'Featured on ABC7 News (2020)',
-            link: 'https://abc7news.com/post/new-app-helps-promote-black-owned-businesses-in-bay-area/6254793/',
-          },
-        ],
-      },
-    ],
-  },
-  {
-    org: 'Push',
-    link: null,
-    icon: null,
-    roles: [
-      {
-        role: 'Push Playlists — Music Blog',
-        period: 'Sep 2018 – Sep 2019',
-        description:
-          'Music blog. Curated 50–70 playlists from different influencers.'
-      },
-      {
-        role: 'Push Music — Developer / Founding Member',
-        period: 'Jan 2016 – Jan 2018',
-        description:
-          'Real-time collaborative playlist app built with Swift, Firebase, AVFoundation, and Parse.',
-        link: null,
-      },
-    ],
-  },
-];
-
-const internships = [
-  {
-    org: 'Looklive',
-    link: null,
-    icon: null,
-    roles: [
-      {
-        role: 'Junior iOS Developer',
-        period: 'Jan 2017 – Jan 2018',
-        description:
-          'Built login and user tagging, integrated Swift 3, and improved UI across onboarding, product, and discovery.',
-      },
-    ],
-  },
-  {
-    org: 'YouTube',
-    link: null,
-    icon: '/icons/youtube.svg',
-    roles: [
-      {
-        role: 'Software Engineering Intern',
-        period: 'May 2017 – Aug 2017',
-        description: 'iOS developer (front-end) on YouTube Music.',
-        projects: [
-          'Introduced iPad-specific views and tests, bringing iPad to 1:1 parity with iPhone',
-          'Fixed bugs across tooltips, onboarding, orientation animations, and iPad latency',
-          'Replaced deprecated rotation/sizing code with trait collections and size classes',
-          'Added a new watch view page for iPad',
-        ],
-      },
-    ],
-  },
-  {
-    org: 'Google',
-    link: null,
-    icon: '/icons/google.svg',
-    roles: [
-      {
-        role: 'Software Engineering Practicum Intern',
-        period: 'May 2016 – Aug 2016',
-        description:
-          'Parallelized Google Cloud Container Builder, cutting dashboard RPC load time from 56s to 6s.',
-      },
-      {
-        role: 'Software Engineering Practicum Intern',
-        period: 'May 2015 – Aug 2015',
-        description: 'Built a dynamic dashboard for a Google Ads migration pipeline.',
-      },
-    ],
-  },
-];
-
+import { experience, personalProjects, internships } from '../data/works';
 
 type Media = { src: string; label: string };
+type MediaGroup = { label: string; items: Media[] };
 
-// Flattens every screenshot/video attached to a role's projects (and their
-// sub-items) into one list for the Media column.
-function collectMedia(projects: any[] | undefined): Media[] {
-  const out: Media[] = [];
+// Collects every screenshot/video attached to a role's projects (and their
+// sub-items) for the Media column. Each entry becomes its own trigger, except
+// items marked with `gallery`, whose media collapse into one trigger that
+// opens as a slider.
+function collectMedia(projects: any[] | undefined): MediaGroup[] {
+  const out: MediaGroup[] = [];
   const walk = (item: any) => {
     if (!item || typeof item === 'string') return;
-    if (item.video) out.push({ src: item.video, label: item.videoLabel ?? item.text });
-    (item.videos ?? []).forEach((v: Media) => out.push(v));
+    if (item.video) {
+      const label = item.videoLabel ?? item.text;
+      out.push({ label, items: [{ src: item.video, label }] });
+    }
+    const videos: Media[] = item.videos ?? [];
+    if (videos.length) {
+      if (item.gallery) out.push({ label: item.gallery, items: videos });
+      else videos.forEach((v) => out.push({ label: v.label, items: [v] }));
+    }
     (item.subitems ?? []).forEach(walk);
   };
   (projects ?? []).forEach(walk);
@@ -253,19 +83,33 @@ const sections = [
                       ))}
                     </ul>
                   )}
+                  {role.details && (
+                    <ul class="flex list-['–_'] flex-col gap-3 pl-[22px] body-copy text-muted">
+                      {role.details.map((item: any) => (
+                        <li>
+                          {typeof item === 'string' ? (
+                            item
+                          ) : item.link ? (
+                            <a class="underline underline-offset-[3px]" href={item.link} target="_blank" rel="noopener noreferrer">{item.text}</a>
+                          ) : (
+                            item.text
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </div>
                 {media.length > 0 && (
                   <div class="col-span-12 mt-2 flex flex-col gap-1 md:col-span-4 md:col-start-9 md:mt-0">
                     <p class="label">Media</p>
                     <div class="flex flex-wrap items-center gap-x-1">
-                      {media.map((m, i) => (
+                      {media.map((group, i) => (
                         <button
                           type="button"
                           class="media-trigger link-row cursor-pointer px-1 text-left uppercase underline underline-offset-4"
-                          data-media={m.src}
-                          data-caption={m.label}
+                          data-media={JSON.stringify(group.items)}
                         >
-                          {m.label}{i < media.length - 1 ? ',' : ''}
+                          {group.label}{i < media.length - 1 ? ',' : ''}
                         </button>
                       ))}
                     </div>
@@ -293,23 +137,70 @@ const sections = [
     >
       &times;
     </button>
+    <button
+      type="button"
+      id="video-lightbox-prev"
+      class="hidden absolute left-6 top-1/2 -translate-y-1/2 text-white/80 hover:text-white text-4xl leading-none cursor-pointer"
+      aria-label="Previous"
+    >
+      &#8249;
+    </button>
+    <button
+      type="button"
+      id="video-lightbox-next"
+      class="hidden absolute right-6 top-1/2 -translate-y-1/2 text-white/80 hover:text-white text-4xl leading-none cursor-pointer"
+      aria-label="Next"
+    >
+      &#8250;
+    </button>
     <div class="flex flex-col items-center gap-2 max-h-[85vh] max-w-[90vw]">
       <img id="video-lightbox-img" src="" alt="" class="max-h-[78vh] max-w-[90vw] rounded-lg" />
       <p id="video-lightbox-caption" class="text-white/90 text-sm"></p>
+      <p id="video-lightbox-count" class="hidden text-white/60 text-xs tabular-nums"></p>
     </div>
   </div>
 
   <script>
+    type Slide = { src: string; label: string };
+
     const lightbox = document.getElementById('video-lightbox');
     const lightboxImg = document.getElementById('video-lightbox-img') as HTMLImageElement;
     const lightboxCaption = document.getElementById('video-lightbox-caption');
+    const lightboxCount = document.getElementById('video-lightbox-count');
     const closeBtn = document.getElementById('video-lightbox-close');
+    const prevBtn = document.getElementById('video-lightbox-prev');
+    const nextBtn = document.getElementById('video-lightbox-next');
 
-    function openLightbox(src: string, caption: string) {
-      if (!lightbox || !lightboxImg || !lightboxCaption) return;
-      lightboxImg.src = src;
-      lightboxImg.alt = caption;
-      lightboxCaption.textContent = caption;
+    let slides: Slide[] = [];
+    let index = 0;
+
+    function render() {
+      if (!lightboxImg || !lightboxCaption || !lightboxCount) return;
+      const slide = slides[index];
+      if (!slide) return;
+      lightboxImg.src = slide.src;
+      lightboxImg.alt = slide.label;
+      lightboxCaption.textContent = slide.label;
+
+      // Arrows and counter only earn their place in a multi-image group.
+      const multi = slides.length > 1;
+      lightboxCount.textContent = multi ? `${index + 1} / ${slides.length}` : '';
+      lightboxCount.classList.toggle('hidden', !multi);
+      prevBtn?.classList.toggle('hidden', !multi);
+      nextBtn?.classList.toggle('hidden', !multi);
+    }
+
+    function step(delta: number) {
+      if (slides.length < 2) return;
+      index = (index + delta + slides.length) % slides.length;
+      render();
+    }
+
+    function openLightbox(items: Slide[], start = 0) {
+      if (!lightbox || !items.length) return;
+      slides = items;
+      index = start;
+      render();
       lightbox.classList.remove('hidden');
       lightbox.classList.add('flex');
     }
@@ -320,22 +211,34 @@ const sections = [
       lightbox.classList.remove('flex');
       lightboxImg.src = '';
       lightboxCaption.textContent = '';
+      slides = [];
+      index = 0;
     }
 
     document.querySelectorAll('.media-trigger').forEach((trigger) => {
       trigger.addEventListener('click', () => {
-        const src = trigger.getAttribute('data-media');
-        const caption = trigger.getAttribute('data-caption') || '';
-        if (src) openLightbox(src, caption);
+        const raw = trigger.getAttribute('data-media');
+        if (!raw) return;
+        try {
+          openLightbox(JSON.parse(raw) as Slide[]);
+        } catch {
+          /* malformed payload — leave the lightbox closed */
+        }
       });
     });
+
+    prevBtn?.addEventListener('click', () => step(-1));
+    nextBtn?.addEventListener('click', () => step(1));
 
     closeBtn?.addEventListener('click', closeLightbox);
     lightbox?.addEventListener('click', (e) => {
       if (e.target === lightbox) closeLightbox();
     });
     document.addEventListener('keydown', (e) => {
+      if (lightbox?.classList.contains('hidden')) return;
       if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') step(-1);
+      if (e.key === 'ArrowRight') step(1);
     });
   </script>
 </Layout>
