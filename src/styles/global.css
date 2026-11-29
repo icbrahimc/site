@@ -130,3 +130,101 @@ body.v2 a:hover {
   align-items: center;
   min-height: 44px;
 }
+
+/*
+ * Case study body. The MDX is plain markdown, so everything is styled by
+ * element here rather than by class in the template.
+ */
+.case-study {
+  counter-reset: case-section;
+}
+
+.case-study > * {
+  max-width: 640px;
+}
+
+.case-study h2 {
+  counter-increment: case-section;
+  margin-top: 56px;
+  margin-bottom: 20px;
+  font-family: 'Brutalist Mono', ui-monospace, monospace;
+  font-size: 12px;
+  line-height: 17px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.case-study h2::before {
+  content: counter(case-section, decimal-leading-zero) ' — ';
+}
+
+.case-study h2:first-child {
+  margin-top: 0;
+}
+
+.case-study h3 {
+  margin-top: 28px;
+  margin-bottom: 6px;
+  font-family: 'Brutalist Mono', ui-monospace, monospace;
+  font-size: 12px;
+  line-height: 17px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.case-study p {
+  margin-bottom: 14px;
+}
+
+.case-study ul,
+.case-study ol {
+  margin-bottom: 14px;
+  padding-left: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.case-study ul {
+  list-style: '–  ';
+}
+
+.case-study ol {
+  list-style: decimal;
+}
+
+.case-study a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Figures and carousels break out of the reading column. */
+.case-study figure,
+.case-study .carousel {
+  max-width: 100%;
+  margin-top: 28px;
+  margin-bottom: 28px;
+}
+
+.case-study figure img {
+  height: auto;
+  max-height: 560px;
+  max-width: 100%;
+}
+
+.case-study figcaption {
+  margin-top: 8px;
+  font-family: 'Brutalist Mono', ui-monospace, monospace;
+  font-size: 12px;
+  line-height: 17px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Inside a carousel the figure is the slide, so it keeps the strip's spacing. */
+.case-study .carousel figure {
+  margin: 0;
+}

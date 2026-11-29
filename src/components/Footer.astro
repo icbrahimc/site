@@ -6,15 +6,31 @@ interface Props {
 }
 
 const { align = 'left' } = Astro.props;
+
+// All off-site, so none is singled out with an external marker. Music moved
+// here when the nav came out — it was the nav's only outbound link.
+const links = [
+  { label: 'Resume', href: resumeHref },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/ibrahim-conteh-42a518b2/' },
+  { label: 'GitHub', href: 'https://github.com/icbrahimc' },
+  { label: 'Music', href: 'https://eyeconteh.xyz' },
+];
 ---
 
 <footer
   class:list={[
-    'flex flex-wrap items-center pb-16 text-[16px] md:pb-20 md:text-[24px] font-normal uppercase',
+    'flex flex-wrap items-center gap-x-5 pb-16 md:pb-20',
     align === 'center' && 'justify-center',
   ]}
 >
-  <a class="link-row no-underline" href={resumeHref} target="_blank" rel="noopener noreferrer">Resume</a><span aria-hidden="true" class="mr-3">,</span>
-  <a class="link-row no-underline" href="https://www.linkedin.com/in/ibrahim-conteh-42a518b2/" target="_blank" rel="noopener noreferrer">LinkedIn</a><span aria-hidden="true" class="mr-3">,</span>
-  <a class="link-row no-underline" href="https://github.com/icbrahimc" target="_blank" rel="noopener noreferrer">GitHub</a>
+  {links.map((link) => (
+    <a
+      class="label link-row underline underline-offset-4"
+      href={link.href}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      {link.label}
+    </a>
+  ))}
 </footer>

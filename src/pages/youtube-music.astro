@@ -5,9 +5,9 @@ import { experience } from '../data/works';
 
 // The intern stint is a separate org entry under `internships`; this is the
 // full-time YouTube Music role.
-const company: any = experience.find((c: any) => c.org === 'YouTube');
+const company: any = experience.find((c: any) => c.org === 'YouTube Music');
 ---
 
-<Layout title="YouTube Music | I Conteh" description="YouTube Music — what I built there." nav={false}>
-  <CompanyPage company={company} title="YouTube Music" />
+<Layout title="YouTube Music | I Conteh" description="YouTube Music — what I built there.">
+  <CompanyPage company={company} />
 </Layout>

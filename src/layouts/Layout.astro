@@ -1,21 +1,15 @@
 ---
 import '../styles/global.css';
-import Nav from '../components/Nav.astro';
 import ThemeToggle from '../components/ThemeToggle.astro';
 
 interface Props {
   title?: string;
   description?: string;
-  current?: 'home' | 'works' | 'portfolio';
-  /** Set false to drop the primary nav (the home page carries its own links). */
-  nav?: boolean;
 }
 
 const {
   title = 'I Conteh',
   description = 'I Conteh. Developer.',
-  current,
-  nav = true,
 } = Astro.props;
 ---
 
@@ -37,7 +31,6 @@ const {
     <meta name="description" content={description} />
   </head>
   <body class="v2 relative antialiased">
-    {nav && <Nav current={current} />}
     <slot />
     <ThemeToggle />
   </body>

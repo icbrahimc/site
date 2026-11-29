@@ -103,14 +103,31 @@ export const personalProjects = [
     org: "Shea'd",
     link: null,
     icon: '/icons/shead-logo.png',
+    page: '/shead',
     roles: [
       {
         role: 'Lead',
         period: 'Mar 2019 – Mar 2021',
-        description: 'iOS app helping people find black-owned businesses in the Bay Area.',
+        description: 'iOS app helping people find Black-owned businesses in the Bay Area.',
         projects: [
-          'iOS app for black businesses in the Bay Area',
-          'Chrome extension for black-owned products on the internet',
+          {
+            text: 'iOS app for Black businesses in the Bay Area',
+            gallery: 'App',
+            videos: [
+              { src: '/media/shea%27d/shead.png', label: 'Home feed' },
+              { src: '/media/shea%27d/home.png', label: 'Home, full scroll' },
+              { src: '/media/shea%27d/home.v.1.png', label: 'Home v1, with the COVID-19 masthead' },
+            ],
+          },
+          {
+            text: 'Chrome extension for Black-owned products on the internet',
+            gallery: 'Extension',
+            videos: [
+              { src: '/media/shea%27d/shea-ext.png', label: 'Extension panel — filters and product detail' },
+              { src: '/media/shea%27d/shea-popup-ext.png', label: 'Product badge on a SHEIN listing' },
+              { src: '/media/shea%27d/shea-ext-men.png', label: 'Panel open over a Walmart search' },
+            ],
+          },
         ],
         // Facts about the work rather than things built — rendered under their
         // own heading, not as contributions.

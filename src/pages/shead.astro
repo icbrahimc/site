@@ -1,0 +1,12 @@
+---
+import Layout from '../layouts/Layout.astro';
+import CompanyPage from '../components/CompanyPage.astro';
+import { personalProjects } from '../data/works';
+
+// Shea'd sits under personal projects rather than experience.
+const company: any = personalProjects.find((c: any) => c.org === "Shea'd");
+---
+
+<Layout title="Shea'd | I Conteh" description="Shea'd — what I built there.">
+  <CompanyPage company={company} />
+</Layout>

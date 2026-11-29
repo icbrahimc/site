@@ -1,0 +1,51 @@
+---
+title: Audioshake API
+org: Audioshake
+order: 1
+summary: Designed and implemented v1 of the Audioshake API.
+cover: /media/self-serve-api.png
+---
+
+## Brief
+
+The Audioshake API was built to deliver our audio models to developers.
+
+Make Audioshake's stem separation available as a documented API that clients can build against directly, rather than something reachable only through a first-party client.
+
+## Iteration
+
+The developer portal was rebuilt once the API had real traffic. The first one organised everything as a single documentation tree; the second splits the guides from the reference and puts getting started first.
+
+- Documentation and API Reference split into separate tabs, rather than one tree with a Legacy API branch hanging off it
+- A quickstart promising a first API call in under five minutes, plus free credits on sign up, replacing an Overview page that opened with company positioning
+- Search and an in-page assistant added to the header
+- Tutorials grouped by domain — music, speech, sports and media — alongside the Python library, local inference SDK, and lyrics editor
+
+<figure>
+  <img src="/media/dev-portal-old.png" alt="The original developer portal" />
+  <figcaption>Developer portal (old)</figcaption>
+</figure>
+
+<figure>
+  <img src="/media/dev-portal-new.png" alt="The rebuilt developer portal" />
+  <figcaption>Developer portal (new)</figcaption>
+</figure>
+
+## Final Product
+
+v1 of the Audioshake API, launched alongside the developer documentation site.
+
+- [A Python library and CLI, distributed via PyPI](https://pypi.org/project/audioshake/)
+- A credit and invoicing system built on Stripe, letting clients sign up, buy credits, and start calling the API immediately — replacing a manual process where they needed a first-party client or had to request tokens from us directly
+- A content-blocking microservice preventing clients from uploading and splitting copyrighted content
+- Node.js/TypeScript services, containerized and scaled via AWS ELB, backed by S3 and RDS
+
+<figure>
+  <img src="/media/self-serve-api.png" alt="The self-serve API dashboard" />
+  <figcaption>Self-serve API dashboard</figcaption>
+</figure>
+
+<figure>
+  <img src="/media/audioshake-api-docs.png" alt="The API reference" />
+  <figcaption>API reference</figcaption>
+</figure>

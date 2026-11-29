@@ -1,43 +1,29 @@
 ---
+import { getCollection } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import Footer from '../../components/Footer.astro';
-import { portfolio } from '../../data/portfolio';
+
+const entries = (await getCollection('portfolio')).sort((a, b) => a.data.order - b.data.order);
 ---
 
-<Layout title="Portfolio | I Conteh" description="I Conteh. Portfolio." current="portfolio">
-  <main class="flex flex-col gap-20 px-5 md:gap-[140px] md:px-[50px]">
-    <div class="flex flex-col gap-6 pt-[120px] md:pt-[130px]">
-      <h1 class="title">Portfolio</h1>
-      <p class="max-w-[560px] body-copy">Five projects, from YouTube Music search to the Audioshake API.</p>
+<Layout title="Portfolio | I Conteh" description="I Conteh. Portfolio." current="portfolio" nav={false}>
+  <main class="mx-auto flex w-full max-w-[620px] flex-col gap-16 px-6 pb-24 md:px-0">
+    <div class="flex flex-col gap-3.5 pt-20 md:pt-28">
+      <a class="link-row label no-underline" href="/">&larr; Home</a>
+      <h1 class="body-copy">Case studies, and how they came together.</h1>
     </div>
 
-    <section aria-label="Portfolio entries" class="flex flex-col gap-16 md:gap-24">
-      {portfolio.map((entry) => (
-        <article class="grid grid-cols-12 gap-x-5 items-start">
-          <p class="label col-span-12 mb-3 md:col-span-2 md:mb-0">{entry.org}</p>
-          <div class="col-span-12 flex flex-col gap-6 md:col-span-5">
-            <h2 class="title">{entry.title}</h2>
-            <div class="flex max-w-[460px] flex-col gap-3.5 body-copy">
-              {entry.summary.map((line) => <p>{line}</p>)}
-            </div>
-            <a class="link-row font-medium underline underline-offset-4" href={`/portfolio/${entry.slug}`}>View case study →</a>
+    <ul class="flex flex-col gap-8">
+      {entries.map((entry) => (
+        <li class="flex flex-col gap-1">
+          <div class="flex items-baseline justify-between gap-4">
+            <a class="underline underline-offset-4" href={`/portfolio/${entry.id}`}>{entry.data.title}</a>
+            <span class="label shrink-0">{entry.data.org}</span>
           </div>
-          {entry.cover ? (
-            <div class="col-span-12 mt-8 flex items-start md:col-span-5 md:col-start-8 md:mt-0">
-              <img class="h-auto w-auto max-h-[480px] max-w-full" src={entry.cover} alt={`${entry.title} cover`} loading="lazy" />
-            </div>
-          ) : (
-            <div
-              role="img"
-              aria-label={`${entry.title} cover placeholder`}
-              class="col-span-12 mt-8 flex h-[260px] items-end bg-placeholder p-4 label !text-[#47443c] md:col-span-5 md:col-start-8 md:mt-0 md:h-[410px]"
-            >
-              [Cover image]
-            </div>
-          )}
-        </article>
+          <p class="text-muted">{entry.data.summary}</p>
+        </li>
       ))}
-    </section>
+    </ul>
 
     <Footer />
   </main>

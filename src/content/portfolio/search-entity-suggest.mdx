@@ -1,0 +1,33 @@
+---
+title: Search entity suggest
+org: YouTube
+order: 5
+summary: Hooked up YouTube's search suggest service on the backend and built the client-side UI, letting users play songs and go to album and artist pages from the search bar.
+cover: /media/search-suggest.png
+---
+
+## Brief
+
+Search suggestions in a media/music app context should allow for direct entity interaction. If a client is looking for a song, they should be able to play it from search suggestions. If they are looking for an album, they should navigate to the album detail page.
+
+The search results page surfaces entities for users in the first place. Lifting entities by one layer allows user intent to get to a desirable state faster, which means more engagement, more watch time, etc.
+
+## Process
+
+- Hooked up the backend to surface entities in the search suggest service
+- In the frontend-backend service, added a concept for entities in the search renderer — the server-driven UI the client draws
+- Built the client-side UI that renders entity suggestions in the search bar context
+
+## Final Product
+
+Users can play songs and navigate to album and artist pages directly from the search bar.
+
+<figure>
+  <img src="/media/search-suggest-demo.gif" alt="Search suggest in use" />
+  <figcaption>Search suggest</figcaption>
+</figure>
+
+<figure>
+  <img src="/media/last-10-search-demo.gif" alt="The last ten interacted entities" />
+  <figcaption>Last 10 search entities</figcaption>
+</figure>

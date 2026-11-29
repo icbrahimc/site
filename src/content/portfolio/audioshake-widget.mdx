@@ -1,0 +1,41 @@
+---
+title: Audioshake widget
+org: Audioshake
+order: 2
+summary: Embeddable iframe widgets that let non-developer clients host Audioshake's tech on their own site.
+cover: /media/widget/widget-clean.png
+---
+
+## Brief
+
+Non-developer clients wanted Audioshake's separation on their own site without writing anything against the API. The widget had to drop into a host page and do the whole job — pick up the audio, run it, hand back the stems.
+
+## Process
+
+Delivered as an embeddable iframe that handles the full round trip.
+
+- Detects audio URLs from elements on the host page
+- Polls the API for processing progress
+- Zips up the resulting stems for download
+
+## Final Product
+
+<figure>
+  <img src="/media/widget/widget-clean.png" alt="The widget" />
+  <figcaption>Widget</figcaption>
+</figure>
+
+<figure>
+  <img src="/media/widget/widget-select.png" alt="Selecting stems" />
+  <figcaption>Stem selection</figcaption>
+</figure>
+
+<figure>
+  <img src="/media/widget/widget-download.png" alt="Downloading stems" />
+  <figcaption>Download</figcaption>
+</figure>
+
+<figure>
+  <img src="/media/lyrics-widget-demo.png" alt="The lyrics widget" />
+  <figcaption>Lyrics widget</figcaption>
+</figure>

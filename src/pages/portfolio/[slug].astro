@@ -1,110 +1,31 @@
 ---
+import { getCollection, render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import Footer from '../../components/Footer.astro';
-import { portfolio, caseStudySections } from '../../data/portfolio';
 
-export function getStaticPaths() {
-  return portfolio.map((entry) => ({ params: { slug: entry.slug }, props: { entry } }));
+export async function getStaticPaths() {
+  const entries = await getCollection('portfolio');
+  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
 }
 
 const { entry } = Astro.props;
-const study = entry.study ?? {};
+const { title, org, summary, cover } = entry.data;
+const { Content } = await render(entry);
 ---
 
-<Layout title={`${entry.title} | I Conteh`} description={entry.summary[0]} current="portfolio">
-  <main class="flex flex-col gap-20 px-5 md:gap-[140px] md:px-[50px]">
-    <div class="flex flex-col gap-6 pt-[120px] md:pt-[130px]">
-      <a class="link-row label no-underline" href="/portfolio">← Portfolio</a>
-      <div class="grid grid-cols-12 items-start gap-x-5">
-        <p class="label col-span-12 mb-3 md:col-span-2 md:mb-0">{entry.org}</p>
-        <div class="col-span-12 flex flex-col gap-6 md:col-span-5">
-          <h1 class="title">{entry.title}</h1>
-          <div class="flex max-w-[460px] flex-col gap-3.5 body-copy">
-            {entry.summary.map((line) => <p>{line}</p>)}
-          </div>
-        </div>
-        {entry.cover ? (
-          <div class="col-span-12 mt-8 flex items-start md:col-span-5 md:col-start-8 md:mt-0">
-            <img class="h-auto w-auto max-h-[620px] max-w-full" src={entry.cover} alt={`${entry.title} cover`} />
-          </div>
-        ) : (
-          <div
-            role="img"
-            aria-label={`${entry.title} cover placeholder`}
-            class="col-span-12 mt-8 flex h-[260px] items-end bg-placeholder p-4 label !text-[#47443c] md:col-span-5 md:col-start-8 md:mt-0 md:h-[410px]"
-          >
-            [Cover image]
-          </div>
-        )}
-      </div>
+<Layout title={`${title} | I Conteh`} description={summary} nav={false}>
+  <main class="mx-auto flex w-full max-w-[860px] flex-col gap-14 px-6 pb-24 md:px-10">
+    <div class="flex flex-col gap-6 pt-20 md:pt-24">
+      <a class="link-row label no-underline" href="/portfolio">&larr; Portfolio</a>
+      <p class="label">{org}</p>
+      <h1 class="text-[28px] leading-tight md:text-[34px]">{title}</h1>
+      <p class="max-w-[640px]">{summary}</p>
+      {cover && <img class="mt-2 h-auto max-h-[560px] w-auto max-w-full self-start" src={cover} alt={`${title} cover`} />}
     </div>
 
-    <div class="flex flex-col gap-16 md:gap-24">
-      {caseStudySections.map((section, i) => {
-        const content = study[section.id];
-        const paragraphs = content?.paragraphs ?? [];
-        const bullets = content?.bullets ?? [];
-        const media = content?.media ?? [];
-        const hasCopy = paragraphs.length > 0 || bullets.length > 0;
-        return (
-          <section aria-labelledby={`${section.id}-heading`} class="grid grid-cols-12 items-start gap-x-5">
-            <p class="label col-span-12 mb-3 md:col-span-2 md:mb-0">{String(i + 1).padStart(2, '0')}</p>
-            <div class="col-span-12 flex flex-col gap-6 md:col-span-5">
-              <h2 id={`${section.id}-heading`} class="title">{section.title}</h2>
-              {hasCopy ? (
-                <div class="flex max-w-[460px] flex-col gap-3.5">
-                  {paragraphs.map((block) =>
-                    typeof block === 'string' ? (
-                      <p class="body-copy">{block}</p>
-                    ) : 'heading' in block ? (
-                      <h3 class="label mt-3 first:mt-0">{block.heading}</h3>
-                    ) : (
-                      <ol class="flex list-decimal flex-col gap-3 pl-[22px] body-copy">
-                        {block.list.map((item) => <li>{item}</li>)}
-                      </ol>
-                    )
-                  )}
-                  {bullets.length > 0 && (
-                    <ul class="flex list-['–_'] flex-col gap-3 pl-[22px] body-copy">
-                      {bullets.map((bullet) =>
-                        typeof bullet === 'string' ? (
-                          <li>{bullet}</li>
-                        ) : bullet.link ? (
-                          <li>
-                            <a class="underline underline-offset-[3px]" href={bullet.link} target="_blank" rel="noopener noreferrer">{bullet.text}</a>
-                          </li>
-                        ) : (
-                          <li>{bullet.text}</li>
-                        )
-                      )}
-                    </ul>
-                  )}
-                </div>
-              ) : (
-                <p class="max-w-[460px] bg-placeholder p-4 label !text-[#47443c]">
-                  [{section.title} copy]
-                </p>
-              )}
-            </div>
-            {media.length > 0 && (
-              <div class="col-span-12 mt-8 flex flex-col gap-8 md:col-span-5 md:col-start-8 md:mt-0">
-                {media.map((item) => (
-                  <figure class="flex flex-col items-start gap-2">
-                    <img
-                      class="h-auto w-auto max-h-[620px] max-w-full"
-                      src={item.src}
-                      alt={item.label}
-                      loading="lazy"
-                    />
-                    <figcaption class="label">{item.label}</figcaption>
-                  </figure>
-                ))}
-              </div>
-            )}
-          </section>
-        );
-      })}
-    </div>
+    <article class="case-study flex flex-col">
+      <Content />
+    </article>
 
     <Footer />
   </main>

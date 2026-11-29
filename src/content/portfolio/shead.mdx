@@ -1,0 +1,138 @@
+---
+title: Shea'd
+org: Personal project
+order: 4
+summary: iOS app for Black-owned businesses in the Bay Area, and a browser extension for Black-owned products online. Won the Black Ambition Prize. Featured on ABC7 News (2020).
+cover: /media/shea%27d/shead.png
+---
+
+import Carousel from '../../components/Carousel.astro';
+
+## Brief
+
+Conscious consumerism centers on shopping with brands that align with causes and communities you care about. Shea’d was a suite of tools designed to make it easy for consumers to do just that. It began with a focus on Black-owned businesses and included a mobile app that gained over 3,000 downloads and a browser extension featuring over 9,800 Black-owned products.
+
+## Process
+
+I had watched “Living Black,” the first episode of Killer Mike's Netflix docuseries Trigger Warning. I kept getting feedback from friends and colleagues about how hard it was to find Black businesses in the Bay Area. There were a bunch of lists and docs everywhere, so friends and I decided to build a geolocation-based app that would show you Black businesses where you were.
+
+Our team first collected disparate lists online and from ERG sheets at the companies we worked for. We asked people in our respective communities to point out which businesses were indeed Black-owned and not necessarily well known. We also aggregated news articles and other useful media to understand better what was out there, and we made sure not to include businesses or make assumptions about ownership if that information wasn't public.
+
+The idea behind making it a geolocation app was to reduce friction when finding a business in the neighborhood. Feedback was that once someone found a place they wanted to go to, they didn't need to keep using the app.
+
+We used the Mom Test to help get good feedback from folks. We didn't want people who liked us or our mission to drive our design decisions, as they might not have been honest about their usage or whether they found the features useful.
+
+A few themes came out of those conversations:
+
+- **Personal Connection Over Transaction.** People feel significantly more connected and loyal to a business when they have a direct personal relationship with the owner or staff.
+- **Quality & Convenience vs. Intentionality.** Quality and customer service remain paramount. While most interviewees want to support Black-owned businesses, factors like distance, pricing, convenience, and quality often dictate actual habits.
+- **Community vs. Networking.** Adulthood community in the Bay Area often feels transactional, exclusive, or heavily centered around tech/work. Interviewees expressed a strong desire for genuine, relaxed, and consistent spaces rather than networking events or party-only groups.
+- **Regional & Cultural Comparisons.** Participants who moved from regions with higher Black populations (e.g., Atlanta, DC, Chicago) experience lower standards or high friction when trying to find Black culture, hair services, and authentic soul food in the Bay Area.
+
+We launched the initial version as an iOS app because of our team’s technical limitations. We only had iOS engineers.
+
+<Carousel>
+  <figure>
+    <img src="/media/shead-framework-v1.png" alt="Six screens: owner info, home, business info, user profile, user profile edit, filter" />
+    <figcaption>Framework v1</figcaption>
+  </figure>
+  <figure>
+    <img src="/media/shead-framework-v2.png" alt="Four screens: home, owner info, business info, filter" />
+    <figcaption>Framework v2</figcaption>
+  </figure>
+  <figure>
+    <img src="/media/shea%27d/shead-exploration.png" alt="Home, owner detail and business detail screens" />
+    <figcaption>Shea'd launch interface</figcaption>
+  </figure>
+  <figure>
+    <img src="/media/shea%27d/shead-marketing.png" alt="Three marketing tiles for Shea'd" />
+    <figcaption>Marketing</figcaption>
+  </figure>
+</Carousel>
+
+- [“Living Black,” Trigger Warning with Killer Mike (Netflix, 2019)](https://www.imdb.com/title/tt9620818/)
+- [The Mom Test, Rob Fitzpatrick (2013)](https://www.amazon.com/dp/1492180742)
+
+## Iteration
+
+### Basic concept
+
+We started off with a basic concept. When a user opens up our app they should see the following:
+
+1. Businesses sorted by their nearest distance to them
+2. The ability to click through relevant business types such as restaurants, beauty and grooming, etc.
+3. The ability to click on the business detail page or the owner detail page and get a sense for what/where the business is and who the business owner was as well
+
+We were part directory and part editorial. We wanted our users to feel like they could be connected to their community around them. That's why we chose to highlight owners as well.
+
+### Ingest
+
+Word of mouth turned up businesses that hadn't been on any list, and we realized we needed an ingestion layer for people to make suggestions to the app for businesses to highlight. We built something low fidelity, which was ultimately a Google Form at the time.
+
+### Covid
+
+We officially launched the app a few months before the COVID-19 pandemic, which changed the operations of, or shut down, a bunch of the businesses in our original launch. We added a masthead to our app, as well as collected information on whether the business was still open and whether it was accommodating COVID rules.
+
+<figure>
+  <img src="/media/shea%27d/home.v.1.png" alt="The home screen with a COVID-19 response masthead" />
+  <figcaption>Shea'd app during covid lockdown</figcaption>
+</figure>
+
+### Web/Android expansion
+
+Launching and supporting iOS only prevented potential users from using the app so we decided to build a website to share our business lists. However, as COVID progressed in time without a clear end in sight, users were signaling that they were online shopping a lot more than ever before.
+
+<figure>
+  <img src="/media/shea%27d/web-home.png" alt="The Shea'd website" />
+  <figcaption>The website</figcaption>
+</figure>
+
+### Chrome extension
+
+At the time, users of the app — and people in the United States generally — were moving to online shopping. We kept getting feedback that a geolocation app wasn't as useful during a global pandemic. So we began brainstorming ways to keep promoting conscious consumerism while respecting and abiding by public health mandates.
+
+A Chrome extension was built to solve the new environmental and societal constraints. Much like Pinterest, our icon would appear on images around the web and run a reverse image search against our collection of Black-owned products. The idea was to encourage clients to shop Black while browsing. This did two things:
+
+1. Opened up our service to the entire United States
+2. Helped users abide by COVID rules
+
+We ended up winning Pharrell's Black Ambition Prize for this.
+
+<Carousel>
+  <figure>
+    <img src="/media/shea%27d/shea-ext.png" alt="The extension panel listing Black-owned alternatives" />
+    <figcaption>The extension panel</figcaption>
+  </figure>
+  <figure>
+    <img src="/media/shea%27d/shea-ext-men.png" alt="The extension open over a Walmart search" />
+    <figcaption>Alternatives while shopping Walmart</figcaption>
+  </figure>
+  <figure>
+    <img src="/media/shea%27d/shea-popup-ext.png" alt="Flagged products on a retailer page" />
+    <figcaption>Flagged products on a retailer page</figcaption>
+  </figure>
+</Carousel>
+
+## Final Product
+
+### iOS app
+
+Shipped on iOS, built and maintained from March 2019 to March 2021. Over 3,000 downloads, covering 393 Black-owned businesses across the Bay Area.
+
+- [Featured on ABC7 News (2020)](https://abc7news.com/post/new-app-helps-promote-black-owned-businesses-in-bay-area/6254793/)
+
+<figure>
+  <img src="/media/shea%27d/shead.png" alt="Shea'd on iOS" />
+  <figcaption>Shea'd on iOS</figcaption>
+</figure>
+
+### Chrome extension
+
+Over 9,800 Black-owned products, surfaced while browsing anywhere in the United States.
+
+- [Won the Black Ambition Prize](https://blackambitionprize.com/prize_winners/shead/)
+
+<figure>
+  <img src="/media/shea%27d/shea-popup-ext.png" alt="The extension flagging products on a retailer page" />
+  <figcaption>The extension in a storefront</figcaption>
+</figure>
