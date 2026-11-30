@@ -1,9 +1,9 @@
 ---
-title: Audioshake API
+title: Audioshake API v1
 org: Audioshake
 order: 1
 summary: Designed and implemented v1 of the Audioshake API.
-cover: /media/self-serve-api.png
+cover: /media/api/flow_v1.png
 ---
 
 ## Intro
@@ -42,46 +42,37 @@ That gave a two-call round trip: upload an asset, start a job against it, get to
   <figcaption>v1 request flow</figcaption>
 </figure>
 
-The developer portal was rebuilt once the API had real traffic. The first one organised everything as a single documentation tree; the second splits the guides from the reference and puts getting started first.
-
-- Documentation and API Reference split into separate tabs, rather than one tree with a Legacy API branch hanging off it
-- A quickstart promising a first API call in under five minutes, plus free credits on sign up, replacing an Overview page that opened with company positioning
-- Search and an in-page assistant added to the header
-- Tutorials grouped by domain — music, speech, sports and media — alongside the Python library, local inference SDK, and lyrics editor
-
-<figure>
-  <img src="/media/dev-portal-old.png" alt="The original developer portal" />
-  <figcaption>Developer portal (old)</figcaption>
-</figure>
-
-<figure>
-  <img src="/media/dev-portal-new.png" alt="The rebuilt developer portal" />
-  <figcaption>Developer portal (new)</figcaption>
-</figure>
-
 ## Outcome
 
-v1 of the Audioshake API, launched alongside the developer documentation site.
+v1 of the Audioshake API, launched alongside the first developer documentation site.
 
-- [A Python library and CLI, distributed via PyPI](https://pypi.org/project/audioshake/)
-- A credit and invoicing system built on Stripe, letting clients sign up, buy credits, and start calling the API immediately — replacing a manual process where they needed a first-party client or had to request tokens from us directly
-- A content-blocking microservice preventing clients from uploading and splitting copyrighted content
-- Node.js/TypeScript services, containerized and scaled via AWS ELB, backed by S3 and RDS
+<dl class="stats">
+  <div>
+    <dt>Source assets ingested</dt>
+    <dd>9.3M</dd>
+  </div>
+  <div>
+    <dt>Jobs processed</dt>
+    <dd>9.1M</dd>
+  </div>
+  <div>
+    <dt>Stems generated</dt>
+    <dd>12.5M</dd>
+  </div>
+  <div>
+    <dt>Hours processed, past month</dt>
+    <dd>7,805</dd>
+  </div>
+</dl>
 
-<figure>
-  <img src="/media/self-serve-api.png" alt="The self-serve API dashboard" />
-  <figcaption>Self-serve API dashboard</figcaption>
-</figure>
-
-<figure>
-  <img src="/media/audioshake-api-docs.png" alt="The API reference" />
-  <figcaption>API reference</figcaption>
-</figure>
+That last figure is 28,098,576 seconds of audio in a single month — a little over 325 days of continuous playback.
 
 ## Reflection
 
 Modelling the API on the sentence clients actually said, rather than on our internal pipeline, kept the surface to three primitives — and those primitives held up well enough that our own clients were later built on them.
 
-The portal rebuild was the sharper lesson. For an API, documentation *is* the interface, and the first version was organised around what we wanted to say about ourselves. Measuring it by how fast someone reaches their first successful call changed what belonged on the landing page.
+A job, though, ran exactly one model. Asking for vocals, drums and bass meant three calls and three lifecycles to track, so the fan-out we had kept off the API surface landed in every client that used it — our own widget included.
 
 Opening access also meant building the gate. The invite list had been doing rights enforcement implicitly; replacing it took a real service, not a rule.
+
+Access itself stayed white-glove. We minted JWTs and handed them to clients ourselves, so every integration still began with us. The invite list was gone from the product, but intake and distribution were not, and that was the ceiling v1 never cleared.

@@ -200,6 +200,46 @@ body.v2 a:hover {
   text-underline-offset: 3px;
 }
 
+/*
+ * Scale figures. The number leads and the caption sits under it, so the pair is
+ * authored label-first (dt, then dd) and flipped visually.
+ */
+.case-study .stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 24px;
+  margin-top: 28px;
+  margin-bottom: 28px;
+}
+
+@media (min-width: 640px) {
+  .case-study .stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.case-study .stats > div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 4px;
+}
+
+.case-study .stats dd {
+  margin: 0;
+  font-size: 26px;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+
+.case-study .stats dt {
+  font-family: 'Brutalist Mono', ui-monospace, monospace;
+  font-size: 12px;
+  line-height: 17px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
 /* Inline code — attribute and identifier names in the body copy. */
 .case-study code {
   font-family: 'Brutalist Mono', ui-monospace, monospace;
