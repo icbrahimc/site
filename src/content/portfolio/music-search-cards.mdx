@@ -1,20 +1,36 @@
 ---
 title: Music search cards
 org: YouTube
-order: 3
+order: 4
 summary: Elevates top result search content with related entities.
 cover: /media/music-search-cards.png
 ---
 
-## Brief
+## Intro
+
+Promotes the top search result into a card and hangs its associated content off it, so the next thing a user wants is one hop away.
+
+## Problem
 
 The top result is the first thing a user sees, and most of the time it is the thing they came for — the query and that first entity are a close read of their intent. Rendering it as just another row in the list wastes that signal.
 
-The goal was to elevate the top entity into a card and hang its associated content off it: albums, playlists, related artists. If the first result is already the right answer, the next thing the user wants is usually one hop away from it.
+## Process
 
-## Final Product
+Search behaviour in a music context is rarely a single destination. Someone who searched for an artist and found them is usually about to go somewhere adjacent: an album, a playlist, a related artist. The result row answered the query and then made them start a second search to act on it.
+
+Entities at YouTube are highly rated or label-verified content that is actionable in a music context — albums, artists, and songs. That gave a structure to build on: if the top result is one of those, its related content is already known.
+
+## Development
+
+Elevating the top result meant treating it as an entity rather than a generic result row, then pulling the content associated with it into the same card — albums, playlists, related artists.
+
+## Outcome
 
 <figure>
   <img src="/media/music-search-cards.png" alt="Music search cards in YouTube Music" />
   <figcaption>Music search cards</figcaption>
 </figure>
+
+## Reflection
+
+The ranking signal was already there; the result surface just wasn't using it. Treating a confident top result as an entity rather than a row turned one answer into a small set of next actions.

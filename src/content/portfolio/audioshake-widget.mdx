@@ -1,41 +1,73 @@
 ---
-title: Audioshake widget
+title: Separation widget
 org: Audioshake
-order: 2
-summary: Embeddable iframe widgets that let non-developer clients host Audioshake's tech on their own site.
+order: 3
+summary: Embeddable widgets.
 cover: /media/widget/widget-clean.png
 ---
 
-## Brief
+import Grid from '../../components/Grid.astro';
 
-Non-developer clients wanted Audioshake's separation on their own site without writing anything against the API. The widget had to drop into a host page and do the whole job — pick up the audio, run it, hand back the stems.
+## Intro
+
+The widget library was created by AudioShake to allow simple integration of AudioShake’s stem
+generation service into an existing web application. The widget allows any client’s end users to
+choose the option of AI-generated stems for a song.
+
+## Problem
+
+The API answered the developer case. It did not answer the client who had a website, an audience, and no engineer — the people who wanted our separation on their own property and had no way to get it there.
+
+Clients reached out asking for a similar, low code product.
 
 ## Process
 
-Delivered as an embeddable iframe that handles the full round trip.
+These clients were not going to read a reference. What they had was a page with audio already on it, and what they wanted was for that audio to come back as stems, in their own site's context, without an integration project.
 
-- Detects audio URLs from elements on the host page
-- Polls the API for processing progress
-- Zips up the resulting stems for download
+That set the constraint: whatever we shipped had to drop into a host page we didn't control and do the entire round trip itself.
 
-## Final Product
+Three things had to be true for that to work:
 
-<figure>
-  <img src="/media/widget/widget-clean.png" alt="The widget" />
-  <figcaption>Widget</figcaption>
-</figure>
+- **Several stems from one action.** While we were planning the widget, the API generated a single stem per call, so asking for four stems meant four calls to make and track. The widget had to carry that fan-out itself and let someone request all of them at once.
+- **Manageable without an in-house technical team.** The clients asking for this had a site and an audience, not engineers. Setup and day-to-day use both had to stay inside what that team could do.
+- **A session per instantiation.** Each time the widget loaded it needed a session of its own, so the work belonged to that user rather than to the page it happened to sit on.
 
-<figure>
-  <img src="/media/widget/widget-select.png" alt="Selecting stems" />
-  <figcaption>Stem selection</figcaption>
-</figure>
+## Development
 
-<figure>
-  <img src="/media/widget/widget-download.png" alt="Downloading stems" />
-  <figcaption>Download</figcaption>
-</figure>
+The separation widget is a JavaScript library that injects into the client's own DOM. They drop in one script tag and tag the markup they already have with `audioshake-audio-id`, `audioshake-link` and `audioshake-filename`. On load the library scans for those elements and binds a click handler to each one.
+
+Clicking opens the stem picker as a popover anchored to that element:
+
+- Stem checkboxes, gated by what the client's license allows
+- Live per-stem status while the jobs run
+- A download link once they finish, with the stems zipped together
+
+That status comes from a socket service we built to carry updates from inference out to the client. Each stem is a separate job, so the picker tracks them independently as they land rather than waiting on the whole set.
+
+There is no frame and no message passing. The library runs inside the client's own document, so it calls straight into the page and opens that socket from there.
+
+## Outcome
+
+<Grid>
+  <figure>
+    <img src="/media/widget/widget-clean.png" alt="The stem picker open on a host page" />
+    <figcaption>The picker</figcaption>
+  </figure>
+  <figure>
+    <img src="/media/widget/widget-select.png" alt="Stem checkboxes, gated by license" />
+    <figcaption>Stem selection</figcaption>
+  </figure>
+  <figure>
+    <img src="/media/widget/widget-download.png" alt="Finished stems with a download link" />
+    <figcaption>Download</figcaption>
+  </figure>
+</Grid>
 
 <figure>
   <img src="/media/lyrics-widget-demo.png" alt="The lyrics widget" />
   <figcaption>Lyrics widget</figcaption>
 </figure>
+
+## Reflection
+
+The widget runs the same user, job and assets round trip as the API, with none of its vocabulary exposed. Distribution turned out to be a design problem more than an engineering one — the model and the endpoints already existed, and what was missing was a form of them that someone without an engineer could place on a page.

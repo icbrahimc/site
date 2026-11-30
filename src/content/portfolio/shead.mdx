@@ -1,20 +1,24 @@
 ---
 title: Shea'd
 org: Personal project
-order: 4
+order: 2
 summary: iOS app for Black-owned businesses in the Bay Area, and a browser extension for Black-owned products online. Won the Black Ambition Prize. Featured on ABC7 News (2020).
 cover: /media/shea%27d/shead.png
 ---
 
-import Carousel from '../../components/Carousel.astro';
+import Grid from '../../components/Grid.astro';
 
-## Brief
+## Intro
+
+A suite of tools for conscious consumerism: a geolocation app for finding Black-owned businesses nearby, and a browser extension for finding Black-owned products online.
+
+## Problem
 
 Conscious consumerism centers on shopping with brands that align with causes and communities you care about. Shea’d was a suite of tools designed to make it easy for consumers to do just that. It began with a focus on Black-owned businesses and included a mobile app that gained over 3,000 downloads and a browser extension featuring over 9,800 Black-owned products.
 
-## Process
+I had watched “Living Black,” the first episode of Killer Mike's Netflix docuseries Trigger Warning. As I asked around, colleagues and friends pointed out how difficult it was to find black businesses in the Bay Area. There were a bunch of lists and docs everywhere, so friends and I decided to build a geolocation-based app that would show you Black businesses where you were.
 
-I had watched “Living Black,” the first episode of Killer Mike's Netflix docuseries Trigger Warning. I kept getting feedback from friends and colleagues about how hard it was to find Black businesses in the Bay Area. There were a bunch of lists and docs everywhere, so friends and I decided to build a geolocation-based app that would show you Black businesses where you were.
+## Process
 
 Our team first collected disparate lists online and from ERG sheets at the companies we worked for. We asked people in our respective communities to point out which businesses were indeed Black-owned and not necessarily well known. We also aggregated news articles and other useful media to understand better what was out there, and we made sure not to include businesses or make assumptions about ownership if that information wasn't public.
 
@@ -31,7 +35,7 @@ A few themes came out of those conversations:
 
 We launched the initial version as an iOS app because of our team’s technical limitations. We only had iOS engineers.
 
-<Carousel>
+<Grid>
   <figure>
     <img src="/media/shead-framework-v1.png" alt="Six screens: owner info, home, business info, user profile, user profile edit, filter" />
     <figcaption>Framework v1</figcaption>
@@ -40,20 +44,22 @@ We launched the initial version as an iOS app because of our team’s technical 
     <img src="/media/shead-framework-v2.png" alt="Four screens: home, owner info, business info, filter" />
     <figcaption>Framework v2</figcaption>
   </figure>
-  <figure>
-    <img src="/media/shea%27d/shead-exploration.png" alt="Home, owner detail and business detail screens" />
-    <figcaption>Shea'd launch interface</figcaption>
-  </figure>
-  <figure>
-    <img src="/media/shea%27d/shead-marketing.png" alt="Three marketing tiles for Shea'd" />
-    <figcaption>Marketing</figcaption>
-  </figure>
-</Carousel>
+</Grid>
+
+<figure>
+  <img src="/media/shea%27d/shead-exploration.png" alt="Home, owner detail and business detail screens" />
+  <figcaption>Shea'd launch interface</figcaption>
+</figure>
+
+<figure>
+  <img src="/media/shea%27d/shead-marketing.png" alt="Three marketing tiles for Shea'd" />
+  <figcaption>Marketing</figcaption>
+</figure>
 
 - [“Living Black,” Trigger Warning with Killer Mike (Netflix, 2019)](https://www.imdb.com/title/tt9620818/)
 - [The Mom Test, Rob Fitzpatrick (2013)](https://www.amazon.com/dp/1492180742)
 
-## Iteration
+## Development
 
 ### Basic concept
 
@@ -98,7 +104,7 @@ A Chrome extension was built to solve the new environmental and societal constra
 
 We ended up winning Pharrell's Black Ambition Prize for this.
 
-<Carousel>
+<Grid>
   <figure>
     <img src="/media/shea%27d/shea-ext.png" alt="The extension panel listing Black-owned alternatives" />
     <figcaption>The extension panel</figcaption>
@@ -111,9 +117,9 @@ We ended up winning Pharrell's Black Ambition Prize for this.
     <img src="/media/shea%27d/shea-popup-ext.png" alt="Flagged products on a retailer page" />
     <figcaption>Flagged products on a retailer page</figcaption>
   </figure>
-</Carousel>
+</Grid>
 
-## Final Product
+## Outcome
 
 ### iOS app
 
@@ -136,3 +142,13 @@ Over 9,800 Black-owned products, surfaced while browsing anywhere in the United 
   <img src="/media/shea%27d/shea-popup-ext.png" alt="The extension flagging products on a retailer page" />
   <figcaption>The extension in a storefront</figcaption>
 </figure>
+
+## Reflection
+
+Geolocation solved discovery, not retention. People used the app to find a place once and then had what they needed — we heard that in interviews before we saw it in usage, and it was a structural property of the problem rather than something a feature would fix.
+
+COVID made that unavoidable. A product premised on walking around a neighborhood lost its premise, and the extension was the version of the same mission that survived the constraint: keep promoting conscious consumerism where people had actually moved, which was online.
+
+Launching iOS-only was a team decision dressed as a product decision. We had iOS engineers, so we shipped iOS, and spent the following year building a website and planning Android to reach people we had excluded on day one.
+
+The Mom Test was worth the discipline. We were building something people wanted to be supportive of, which is exactly the situation where encouraging feedback is least reliable.

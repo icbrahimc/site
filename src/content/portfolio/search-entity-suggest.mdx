@@ -6,19 +6,29 @@ summary: Hooked up YouTube's search suggest service on the backend and built the
 cover: /media/search-suggest.png
 ---
 
-## Brief
+## Intro
+
+Entity-aware search suggestions: play a song, or go to an album or artist page, straight from the search bar.
+
+## Problem
 
 Search suggestions in a media/music app context should allow for direct entity interaction. If a client is looking for a song, they should be able to play it from search suggestions. If they are looking for an album, they should navigate to the album detail page.
 
-The search results page surfaces entities for users in the first place. Lifting entities by one layer allows user intent to get to a desirable state faster, which means more engagement, more watch time, etc.
+Suggest, as it stood, could only complete a query. The user still had to run the search and act from the results page, even when the suggestion already named exactly what they wanted.
 
 ## Process
+
+The search results page surfaces entities for users in the first place. Most music searches are navigational — the user knows the song or the artist and is typing to get there — so the results page was often a step between the user and something they had already identified.
+
+Lifting entities by one layer allows user intent to get to a desirable state faster, which means more engagement, more watch time, etc.
+
+## Development
 
 - Hooked up the backend to surface entities in the search suggest service
 - In the frontend-backend service, added a concept for entities in the search renderer — the server-driven UI the client draws
 - Built the client-side UI that renders entity suggestions in the search bar context
 
-## Final Product
+## Outcome
 
 Users can play songs and navigate to album and artist pages directly from the search bar.
 
@@ -31,3 +41,7 @@ Users can play songs and navigate to album and artist pages directly from the se
   <img src="/media/last-10-search-demo.gif" alt="The last ten interacted entities" />
   <figcaption>Last 10 search entities</figcaption>
 </figure>
+
+## Reflection
+
+The work ran the whole depth of the stack — suggest backend, the server-driven renderer, and the client — for what reads on screen as a row that now does something. Adding entities to the renderer was the piece that mattered most: once the server could describe an entity suggestion, the surface could act on it rather than just complete a string.

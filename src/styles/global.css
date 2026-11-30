@@ -200,6 +200,17 @@ body.v2 a:hover {
   text-underline-offset: 3px;
 }
 
+/* Inline code — attribute and identifier names in the body copy. */
+.case-study code {
+  font-family: 'Brutalist Mono', ui-monospace, monospace;
+  font-size: 0.85em;
+  background: var(--placeholder);
+  color: var(--placeholder-ink);
+  padding: 0.1em 0.35em;
+  border-radius: 3px;
+  overflow-wrap: break-word;
+}
+
 /* Figures and carousels break out of the reading column. */
 .case-study figure,
 .case-study .carousel {
@@ -227,4 +238,39 @@ body.v2 a:hover {
 /* Inside a carousel the figure is the slide, so it keeps the strip's spacing. */
 .case-study .carousel figure {
   margin: 0;
+}
+
+/*
+ * Figure grids. Same break-out width as a lone figure, but the images run at
+ * natural height so mixed aspect ratios sit together without cropping.
+ */
+.case-study .figure-grid {
+  max-width: 100%;
+  margin-top: 28px;
+  margin-bottom: 28px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px 24px;
+  align-items: start;
+}
+
+@media (min-width: 768px) {
+  .case-study .figure-grid {
+    grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr));
+  }
+
+  /* An odd figure at the end gets the full row rather than half an empty one. */
+  .case-study .figure-grid > figure:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+.case-study .figure-grid figure {
+  margin: 0;
+}
+
+/* Cells set the width, so the shared 560px height cap would fight the grid. */
+.case-study .figure-grid img {
+  width: 100%;
+  max-height: none;
 }

@@ -1,0 +1,15 @@
+---
+// A grid of figures. Images keep their natural aspect ratio — nothing is
+// cropped or letterboxed — so rows align at the top and heights vary. A lone
+// trailing figure takes the whole row instead of sitting in a half-empty one.
+// Layout lives in global.css next to the rest of the case-study element styles.
+interface Props {
+  cols?: number;
+}
+
+const { cols = 2 } = Astro.props;
+---
+
+<div class="figure-grid" style={`--cols: ${cols}`}>
+  <slot />
+</div>
