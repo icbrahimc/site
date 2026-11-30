@@ -44,6 +44,7 @@ export const experience = [
             link: 'https://pypi.org/project/audioshake/',
           },
           'Content blocking service (Monk)',
+          'Internal admin dashboard for sales team',
           {
             text: 'Audioshake Live (Deprecated)',
             videos: [{ src: '/media/live-site-demo.png', label: 'Live' }],

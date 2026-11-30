@@ -223,6 +223,7 @@ body.v2 a:hover {
   height: auto;
   max-height: 560px;
   max-width: 100%;
+  border-radius: 8px;
 }
 
 .case-study figcaption {

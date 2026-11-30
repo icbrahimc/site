@@ -20,7 +20,7 @@ const { Content } = await render(entry);
       <p class="label">{org}</p>
       <h1 class="text-[28px] leading-tight md:text-[34px]">{title}</h1>
       <p class="max-w-[640px]">{summary}</p>
-      {cover && <img class="mt-2 h-auto max-h-[560px] w-auto max-w-full self-start" src={cover} alt={`${title} cover`} />}
+      {cover && <img class="mt-2 h-auto max-h-[560px] w-auto max-w-full self-start rounded-[8px]" src={cover} alt={`${title} cover`} />}
     </div>
 
     <article class="case-study flex flex-col">

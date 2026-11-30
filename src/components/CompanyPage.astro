@@ -68,7 +68,7 @@ const host = company?.link ? new URL(company.link).hostname.replace(/^www\./, ''
         <div id="track" class="flex transition-transform duration-300 ease-out">
           {slides.map((slide) => (
             <div class="flex h-[300px] w-full shrink-0 items-center justify-center p-5 md:h-[460px]">
-              <img class="max-h-full max-w-full object-contain" src={slide.src} alt={slide.label} loading="lazy" />
+              <img class="max-h-full max-w-full rounded-[8px] object-contain" src={slide.src} alt={slide.label} loading="lazy" />
             </div>
           ))}
         </div>
@@ -163,22 +163,61 @@ const host = company?.link ? new URL(company.link).hostname.replace(/^www\./, ''
       render();
     };
 
-    prev?.addEventListener('click', () => step(-1));
-    next?.addEventListener('click', () => step(1));
+    /*
+     * Auto-advance every 5s. It idles while the reader is on the carousel
+     * (hover or keyboard focus) or off the tab, and never runs for someone who
+     * asked for reduced motion or for a gallery with nothing to cycle through.
+     */
+    const INTERVAL = 5000;
+    const carousel = document.getElementById('carousel');
+    const motionOK = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let timer = null;
+    let held = false;
+
+    const play = () => {
+      clearInterval(timer);
+      timer = null;
+      if (motionOK && !held && !document.hidden && slides.length > 1) {
+        timer = setInterval(() => step(1), INTERVAL);
+      }
+    };
+
+    // A manual move restarts the clock, so a click is never cut short by an
+    // auto-advance that was already most of the way through its wait.
+    const nudge = (delta) => {
+      step(delta);
+      play();
+    };
+
+    const hold = (on) => {
+      held = on;
+      play();
+    };
+
+    carousel?.addEventListener('mouseenter', () => hold(true));
+    carousel?.addEventListener('mouseleave', () => hold(false));
+    carousel?.addEventListener('focusin', () => hold(true));
+    carousel?.addEventListener('focusout', () => hold(false));
+    document.addEventListener('visibilitychange', play);
+
+    prev?.addEventListener('click', () => nudge(-1));
+    next?.addEventListener('click', () => nudge(1));
 
     document.querySelectorAll('.feature-jump').forEach((btn) => {
       btn.addEventListener('click', () => {
         index = Number(btn.getAttribute('data-index')) || 0;
         render();
+        play();
         document.getElementById('carousel')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
       });
     });
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowLeft') step(-1);
-      if (e.key === 'ArrowRight') step(1);
+      if (e.key === 'ArrowLeft') nudge(-1);
+      if (e.key === 'ArrowRight') nudge(1);
     });
 
     render();
+    play();
   }
 </script>
