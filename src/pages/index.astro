@@ -4,7 +4,7 @@ import Footer from '../components/Footer.astro';
 import { experience, personalProjects, internships } from '../data/works';
 
 // Set to a path under /public (e.g. '/media/portrait.jpg') to show a portrait.
-const portrait: string | null = null;
+const portrait: string | null = '/media/ib.png';
 
 // Every org from the works page, flattened into one top-to-bottom list.
 const works = [...experience, ...personalProjects, ...internships];
@@ -26,7 +26,8 @@ function initials(org: string) {
         <h1 class="body-copy">Hi, I&apos;m Ibrahim. I&apos;m currently a{' '}<a class="underline underline-offset-4" href="https://github.com/icbrahimc" target="_blank" rel="noopener noreferrer">software engineer</a>{' '}at{' '}<a class="underline underline-offset-4" href="https://www.audioshake.ai/" target="_blank" rel="noopener noreferrer">Audioshake</a>.</h1>
         <div class="flex flex-col gap-3.5 body-copy">
           <p>Helping separate sound for humans and machines.</p>
-          <p>I also spin vinyl and play beats from time to time</p>
+          <p>I also <a class="underline underline-offset-4" href="https://eyeconteh.xyz/" target="_blank" rel="noopener noreferrer">spin vinyl and play beats</a> from time to time.</p>
+          <p>My radio show EYECONTEH LIVE on <a class="underline underline-offset-4" href="https://www.lowergrandradio.com/" target="_blank" rel="noopener noreferrer">Lower Grand Radio</a> airs every 4th Friday primarily focused on jazz, W.African highlife, champeta, and much more.</p>
         </div>
       </div>
       {portrait && (
