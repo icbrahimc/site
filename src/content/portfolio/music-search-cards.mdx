@@ -6,6 +6,8 @@ summary: Elevates top result search content with related entities.
 cover: /media/music-search-cards.png
 ---
 
+import Grid from '../../components/Grid.astro';
+
 ## Intro
 
 Promotes the top search result into a card and hangs its associated content off it, so the next thing a user wants is one hop away.
@@ -24,6 +26,36 @@ Entities at YouTube are highly rated or label-verified content that is actionabl
 
 Elevating the top result meant treating it as an entity rather than a generic result row, then pulling the content associated with it into the same card — albums, playlists, related artists.
 
+The card leads with the entity itself — artwork, name, and a line of metadata such as an artist's monthly audience — then the two actions most likely to follow a confident match, with related content directly beneath. In the results page it sits under a Top result heading, above the ordinary rows.
+
+What fills the action and related slots depends on the entity type:
+
+- **Artist.** Shuffle and Mix. The related entities are ones the user has already interacted with — a strong personal signal — or ones YouTube's algorithm is watch-boosting: a new release, or a popular associated entity.
+- **Playlist.** Shuffle and Mix. The related entities are the playlist's top songs.
+- **Album.** Play and Add. The related entity is always the artist, alongside the top song.
+
+<Grid>
+
+<figure>
+  <img src="/media/search-cards/design-hero.png" alt="The search card design: artist artwork and name, monthly audience, Shuffle and Mix buttons, and three top songs" />
+  <figcaption>The card — entity, actions, top songs</figcaption>
+</figure>
+
+<figure>
+  <img src="/media/search-cards/design-hero-in-results.png" alt="The card in a search results page, under a Top result heading and above the remaining rows" />
+  <figcaption>In context — the top result, promoted</figcaption>
+</figure>
+
+</Grid>
+
+### Experiments
+
+We ran the experiment with roughly the designs above. On its own terms it worked: the top result was elevated, related entities came with it, and the actions that follow a confident match — Shuffle, Mix, play — were lifted out of the row and made tappable.
+
+Two weeks in, search metrics had tanked. Search CTR and search watch time were both down, and every secondary metric tied to results other than the top one failed with them. The card had pushed all the existing results down the page — anyone whose intent wasn't the first entity now had to scroll past a card to reach it, and most of them didn't.
+
+So we went back to the drawing board and cut the card's dimensions down. The gradient blend went away, leaving the entity as a line of text and a line of secondary text; the related entities shrank to the size of any other result. That kept the rest of the results on screen. CTR and the other search metrics held steady this time, and search-attributed clicks through to detail pages and search-attributed playback both rose enough for us to launch.
+
 ## Outcome
 
 <figure>
@@ -33,4 +65,6 @@ Elevating the top result meant treating it as an entity rather than a generic re
 
 ## Reflection
 
-The ranking signal was already there; the result surface just wasn't using it. Treating a confident top result as an entity rather than a row turned one answer into a small set of next actions.
+- **The ranking signal was already there; the result surface just wasn't using it.** Treating a confident top result as an entity rather than a row turned one answer into a small set of next actions.
+- **Search is a sensitive surface.** It is one of the most commonly understood patterns in software, and users arrive with a standard already in mind — the "ten blue links" design, as I learned to call it at YouTube. Changing the shape of that list costs more than changing a surface people hold no prior expectation of.
+- **We launched with one search metric still suffering.** A long-term experiment was the thing that settled it: given enough time, that metric returned to baseline.

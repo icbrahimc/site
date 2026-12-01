@@ -1,0 +1,12 @@
+---
+import Layout from '../layouts/Layout.astro';
+import CompanyPage from '../components/CompanyPage.astro';
+import { internships } from '../data/works';
+
+// Looklive was an internship, so the entry lives under `internships`.
+const company: any = internships.find((c: any) => c.org === 'Looklive');
+---
+
+<Layout title="Looklive | I Conteh" description="Looklive — what I built there.">
+  <CompanyPage company={company} />
+</Layout>

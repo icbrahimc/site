@@ -148,7 +148,7 @@ export const personalProjects = [
   {
     org: 'Push',
     link: null,
-    icon: null,
+    icon: '/icons/push-playlists.png',
     roles: [
       {
         role: 'Push Playlists — Music Blog',
@@ -175,14 +175,18 @@ export const internships = [
     org: 'Looklive',
     link: null,
     icon: '/icons/looklive.png',
+    page: '/looklive',
+    // A single still of the app rather than a gallery — rendered as a plain
+    // image, not a carousel.
+    image: { src: '/media/looklive/looklive.png', label: 'Looklive iOS app' },
     roles: [
       {
         role: 'Junior iOS Developer',
         period: 'Jan 2017 – Jan 2018',
         description:
-          'Built login and user tagging, integrated Swift 3, and improved UI across onboarding, product, and discovery.',
+          'Built login, integrated Swift 3, and improved UI across onboarding, product, and discovery.',
         projects: [
-          'Login and user tagging',
+          'Login',
           'Swift 3 integration',
           'UI improvements across onboarding, product, and discovery',
         ],

@@ -69,10 +69,7 @@ That last figure is 28,098,576 seconds of audio in a single month — a little o
 
 ## Reflection
 
-Modelling the API on the sentence clients actually said, rather than on our internal pipeline, kept the surface to three primitives — and those primitives held up well enough that our own clients were later built on them.
-
-A job, though, ran exactly one model. Asking for vocals, drums and bass meant three calls and three lifecycles to track, so the fan-out we had kept off the API surface landed in every client that used it — our own widget included.
-
-Opening access also meant building the gate. The invite list had been doing rights enforcement implicitly; replacing it took a real service, not a rule.
-
-Access itself stayed white-glove. We minted JWTs and handed them to clients ourselves, so every integration still began with us. The invite list was gone from the product, but intake and distribution were not, and that was the ceiling v1 never cleared.
+- **Modeling the API on the sentence clients actually said, rather than on our internal pipeline, kept the surface to three primitives.** Those primitives held up well enough that our own clients were later built on them.
+- **A job, though, ran exactly one model.** Asking for vocals, drums and bass meant three calls and three lifecycles to track, so the fan-out we had kept off the API surface landed in every client that used it — our own widget included.
+- **Opening access also meant building the gate.** The invite list had been doing rights enforcement implicitly; replacing it took a real service, not a rule.
+- **Access itself stayed white-glove.** We minted JWTs and handed them to clients ourselves, so every integration still began with us. The invite list was gone from the product, but intake and distribution were not, and that was the ceiling v1 never cleared.

@@ -30,7 +30,7 @@ Lifting entities by one layer allows user intent to get to a desirable state fas
 
 ## Outcome
 
-Users can play songs and navigate to album and artist pages directly from the search bar.
+Users can play songs and navigate to album and artist pages directly from the search bar. Search-related CTR and search-related watch time both went up.
 
 <figure>
   <img src="/media/search-suggest-demo.gif" alt="Search suggest in use" />
@@ -41,7 +41,3 @@ Users can play songs and navigate to album and artist pages directly from the se
   <img src="/media/last-10-search-demo.gif" alt="The last ten interacted entities" />
   <figcaption>Last 10 search entities</figcaption>
 </figure>
-
-## Reflection
-
-The work ran the whole depth of the stack — suggest backend, the server-driven renderer, and the client — for what reads on screen as a row that now does something. Adding entities to the renderer was the piece that mattered most: once the server could describe an entity suggestion, the surface could act on it rather than just complete a string.
