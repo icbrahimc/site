@@ -315,3 +315,177 @@ body.v2 a:hover {
   width: 100%;
   max-height: none;
 }
+
+/*
+ * Payload comparison. Two request bodies set side by side so the shape change
+ * reads at a glance; stacks on narrow screens where the columns would wrap.
+ */
+.case-study .payload-compare {
+  max-width: 100%;
+  margin-top: 28px;
+  margin-bottom: 28px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px 24px;
+  align-items: start;
+}
+
+@media (min-width: 768px) {
+  .case-study .payload-compare {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.case-study .payload-compare > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.case-study .payload-compare .label {
+  margin: 0;
+}
+
+/* Code blocks. Long JSON lines scroll inside the block, never the page. */
+.case-study pre {
+  margin: 0;
+  padding: 16px;
+  background: var(--placeholder);
+  border-radius: 8px;
+  overflow-x: auto;
+  font-family: 'Brutalist Mono', ui-monospace, monospace;
+  font-size: 12px;
+  line-height: 19px;
+  tab-size: 2;
+}
+
+.case-study pre code {
+  background: none;
+  padding: 0;
+  font-size: inherit;
+  color: var(--placeholder-ink);
+  overflow-wrap: normal;
+  white-space: pre;
+}
+
+/*
+ * Figures open full size, so the image itself is the control. The lift on
+ * hover is the affordance; the overlay below is what the click opens.
+ */
+.case-study figure img {
+  cursor: zoom-in;
+  transition: transform 180ms ease;
+}
+
+.case-study figure img:hover,
+.case-study figure img:focus-visible {
+  transform: scale(1.02);
+}
+
+.case-study figure img:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 32px 24px;
+  background: color-mix(in srgb, var(--background) 94%, transparent);
+  backdrop-filter: blur(8px);
+  cursor: zoom-out;
+}
+
+/* display: flex would otherwise win over the hidden attribute. */
+.lightbox[hidden] {
+  display: none;
+}
+
+.lightbox img {
+  max-width: 100%;
+  max-height: 84vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 8px;
+  cursor: default;
+}
+
+.lightbox-caption {
+  margin: 0;
+  text-align: center;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  cursor: pointer;
+  border: 1px solid var(--placeholder);
+  border-radius: 9999px;
+  background: var(--background);
+  color: var(--foreground);
+  line-height: 1;
+  font-size: 22px;
+  padding: 2px 11px 5px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .case-study figure img {
+    transition: none;
+  }
+
+  .case-study figure img:hover,
+  .case-study figure img:focus-visible {
+    transform: none;
+  }
+}
+
+/*
+ * Diagrams. Drawn against the theme variables rather than fixed colours, so
+ * they invert with the rest of the page.
+ */
+.case-study .lifecycle {
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  margin: 4px auto 0;
+  display: block;
+  color: var(--accent);
+  font-family: inherit;
+}
+
+.case-study .lifecycle .node {
+  fill: var(--placeholder);
+}
+
+.case-study .lifecycle .node-title {
+  fill: var(--foreground);
+  font-size: 17px;
+}
+
+.case-study .lifecycle .node-sub {
+  fill: var(--muted);
+  font-size: 12.5px;
+}
+
+.case-study .lifecycle .flow {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+
+.case-study .lifecycle .flow-label {
+  fill: var(--muted);
+  font-family: 'Brutalist Mono', ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}

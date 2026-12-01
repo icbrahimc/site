@@ -1,0 +1,64 @@
+---
+// Case-study figures open full size on click. One overlay serves the whole
+// page; the script binds whatever figures the MDX happened to render, so
+// nothing in the content has to know about it.
+---
+
+<div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Expanded image" hidden>
+  <button type="button" data-close aria-label="Close image" class="lightbox-close">&times;</button>
+  <img data-image src="" alt="" />
+  <p data-caption class="label lightbox-caption"></p>
+</div>
+
+<script>
+  const box = document.getElementById('lightbox');
+  const image = box?.querySelector<HTMLImageElement>('[data-image]');
+  const caption = box?.querySelector<HTMLElement>('[data-caption]');
+  const figures = document.querySelectorAll<HTMLImageElement>('.case-study figure img');
+
+  if (box && image && caption && figures.length) {
+    // Focus returns to the figure that opened the overlay.
+    let opener: HTMLElement | null = null;
+
+    const open = (source: HTMLImageElement) => {
+      opener = source;
+      image.src = source.currentSrc || source.src;
+      image.alt = source.alt;
+      const text = source.closest('figure')?.querySelector('figcaption')?.textContent ?? '';
+      caption.textContent = text;
+      caption.hidden = !text;
+      box.hidden = false;
+      document.body.style.overflow = 'hidden';
+      box.querySelector<HTMLButtonElement>('[data-close]')?.focus();
+    };
+
+    const close = () => {
+      box.hidden = true;
+      image.src = '';
+      document.body.style.overflow = '';
+      opener?.focus();
+      opener = null;
+    };
+
+    figures.forEach((img) => {
+      img.tabIndex = 0;
+      img.setAttribute('role', 'button');
+      img.setAttribute('aria-haspopup', 'dialog');
+      img.addEventListener('click', () => open(img));
+      img.addEventListener('keydown', (event) => {
+        if (event.key !== 'Enter' && event.key !== ' ') return;
+        event.preventDefault();
+        open(img);
+      });
+    });
+
+    // Anywhere outside the image closes, including the close button.
+    box.addEventListener('click', (event) => {
+      if (event.target !== image) close();
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !box.hidden) close();
+    });
+  }
+</script>

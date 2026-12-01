@@ -11,5 +11,11 @@ export default defineConfig({
     plugins: [tailwindcss()]
   },
 
+  // The case studies' code blocks are styled by global.css against the site's
+  // two-colour palette, so Shiki's inline theme colours are turned off.
+  markdown: {
+    syntaxHighlight: false
+  },
+
   integrations: [mdx()]
 });

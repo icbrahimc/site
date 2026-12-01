@@ -2,9 +2,11 @@
 title: Audioshake API v2
 org: Audioshake
 order: 2
-summary: DRAFT — the second version of the Audioshake API, and the developer portal rebuilt around it.
+summary: The second version of the Audioshake API, and the developer portal rebuilt around it.
 cover: /media/dev-portal-new.png
 ---
+
+import Grid from '../../components/Grid.astro';
 
 ## Intro
 
@@ -12,22 +14,154 @@ A public API that puts Audioshake's models in the hands of users.
 
 ## Problem
 
-API usage was bottlenecked by sales intake. We would have to verify that the client was a real business and maintain contact with the prospective client.
+1. API access was bottlenecked by sales intake. Every prospect had to be verified as a real business and kept in contact with a human before they could make a call.
+2. Rate limits were invisible at the point of the call. Clients couldn't see their execution count, or how close they were to the ceiling, until a request failed.
+3. Raising a usage limit meant contacting sales.
+4. A call returned a single stem for a single asset. "I want instrumental, vocals, drums and guitar" took four calls on top of the asset ingest, not one.
 
 ## Process
 
-*Draft — how the surface was rethought, and what stayed from v1's user / job / assets model.*
+The goal we set: be the standard for simplicity, consistency and ease of use in sound separation and audio processing. Straightforward and modern, with the unnecessary complexity taken out, and an integration that stays out of a developer's way.
+
+### Client persona
+
+We were building for someone already in the inbox — the developers who had been emailing to ask for API access.
+
+- **Quick trial user.** Prefers self-serve onboarding; wants to trial independently, without a support interaction.
+- **Usage level.** Low-to-medium volume. Occasional calls or small-scale batch jobs, not bulk processing.
+- **Key needs.** Simple setup, clear documentation, reliable performance without manual support.
+
+### Goals
+
+- **Self-serve end to end.** Signing up, buying API credits and making a first call all happen without a white-glove handoff from sales.
+- **Zero-friction onboarding.** The idea was a brand-new dashboard GUI: a developer signs up and starts playing with the API immediately — no verification call, nothing to wait for.
+- **Multi-target execution on one asset.** Clients wanted several stems from a single piece of audio, and one request should be able to carry them all.
+- **Cloud-hosted sources.** A client hands over a URL and we process it, without ingesting the file first.
 
 ## Development
 
 ### The API
 
-*Draft — needs your confirmation.* Read off the published reference, v2 replaces v1's two-call round trip with a single task:
-
 - `POST /tasks` takes one media source plus up to 20 model targets, each naming a model and an output format
 - A source can be a public HTTPS URL, an `s3://` or `gs://` URI paired with a storage integration, or an `assetId` from a previous upload
 - Custom storage integrations let a client read inputs from, and write outputs to, their own S3 or GCS bucket
 - Webhooks, rate limits and task statistics are part of the documented surface
+
+### Payload changes
+
+`POST /jobs` became `POST /tasks`, and the body went from naming one stem to carrying a list of targets.
+
+<div class="payload-compare">
+<div>
+<p class="label">v1 — POST /jobs · one call per stem</p>
+
+```json
+{
+  "assetId": "cmruvxu230s5g01om8begge66",
+  "callbackUrl": "https://example.com/webhooks/audioshake",
+  "metadata": {
+    "name": "other-x-guitar",
+    "format": "mp3"
+  }
+}
+```
+
+</div>
+<div>
+<p class="label">v2 — POST /tasks · one call, three stems</p>
+
+```json
+{
+  "url": "https://demos.audioshake.ai/demo-assets/shakeitup.mp3",
+  "webhookUrl": "https://example.com/webhooks/audioshake",
+  "targets": [
+    { "model": "drums", "formats": ["mp3"] },
+    { "model": "vocals", "formats": ["mp3"] },
+    { "model": "instrumental", "formats": ["mp3"] }
+  ]
+}
+```
+
+</div>
+</div>
+
+- **n stems per request.** A v1 body named a single stem, so drums, vocals and instrumental were three separate jobs. A v2 `targets` array takes up to 20, each naming its own model and output formats.
+- **The source in the payload.** v1 took an `assetId`, so every job was preceded by an upload round trip. v2 takes the media URL directly, and an `assetId` only when a client wants to reuse something already uploaded.
+- **Rules that belong to the target.** Each model accepts different options. v1 carried them in one freeform `metadata` object shared by the whole job, so a request could be padded with fields that did not apply to the stem being asked for. In v2 the options sit on the target, next to the model they belong to.
+
+### The dashboard
+
+The GUI the goals called for. Six pages behind a sign-in, covering everything that used to be an email to sales — an account, a key, a view of what you have run, and a way to pay for more.
+
+- **Overview** opens on the first call rather than on the product: a ready-to-paste `curl`, a Create API key button, and this month's task count and minutes processed.
+- **Tasks** lists every job submitted through the API, newest first, filterable by processing, complete and failed, with model targets, credits, duration and status on each row. This is the execution count v1 clients could not see.
+- **API keys** are self-issued. The full value is shown once at creation, and clients revoke their own.
+- **Usage** charts minutes processed and targets run across a date range, filtered by key, with totals and the top model alongside.
+- **Billing** holds the credit balance, credit purchase in fixed tiers, saved payment methods and auto top-up. Raising your own limit stops being a conversation; enterprise and bulk stay one, deliberately.
+- **Settings** carries the webhook URL and storage integrations, so results can be written straight into a client's own S3 or GCS bucket.
+
+<figure>
+  <img src="/media/self-serve-api.png" alt="The dashboard Overview page, with a quickstart curl command, a Create API key button and usage totals" />
+  <figcaption>Overview — a first call, not a pitch</figcaption>
+</figure>
+
+<Grid>
+
+<figure>
+  <img src="/media/api/tasks-page.png" alt="The Tasks page, listing submitted jobs with their model targets, credits, duration and status" />
+  <figcaption>Tasks — every job submitted through the API</figcaption>
+</figure>
+
+<figure>
+  <img src="/media/api/api-keys.png" alt="The API keys page, showing a masked key with its creation date and a revoke action" />
+  <figcaption>API keys — self-issued, shown once, revocable</figcaption>
+</figure>
+
+<figure>
+  <img src="/media/api/usage-page.png" alt="The Usage page, charting minutes processed and targets run over a date range" />
+  <figcaption>Usage — minutes processed and targets run</figcaption>
+</figure>
+
+<figure>
+  <img src="/media/api/billing-page.png" alt="The Billing page, showing credit balance, credit purchase tiers and auto top-up settings" />
+  <figcaption>Billing — balance, purchase and auto top-up</figcaption>
+</figure>
+
+<figure>
+  <img src="/media/api/settings-page.png" alt="The Settings page, showing webhook URL configuration and storage integrations" />
+  <figcaption>Settings — webhooks and storage integrations</figcaption>
+</figure>
+
+</Grid>
+
+### Credits
+
+Self-serve only works if paying is part of the product, so Stripe sits behind the Billing page. A client buys a block of credits and spends them by calling the API, and each model target draws the balance down at its own rate — a transcription and a four-stem separation do not cost the same.
+
+At launch, buying them was exclusively a dashboard action. There is no billing endpoint, so the GUI is what stands between a new account and a running job.
+
+<figure>
+  <svg class="lifecycle" viewBox="0 0 720 210" role="img" aria-labelledby="credit-cycle-title credit-cycle-desc">
+    <title id="credit-cycle-title">The credit cycle</title>
+    <desc id="credit-cycle-desc">Credits bought through Stripe on the dashboard top up a balance. Calling the API draws that balance down at each target's own rate, which sends the client back to buy more.</desc>
+    <defs>
+      <marker id="cycle-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor" />
+      </marker>
+    </defs>
+    <rect class="node" x="20" y="70" width="240" height="90" rx="10" />
+    <rect class="node" x="460" y="70" width="240" height="90" rx="10" />
+    <text class="node-title" x="140" y="108" text-anchor="middle">Buy credits</text>
+    <text class="node-sub" x="140" y="132" text-anchor="middle">Stripe, on the dashboard</text>
+    <text class="node-title" x="580" y="108" text-anchor="middle">Call the API</text>
+    <text class="node-sub" x="580" y="132" text-anchor="middle">Each target at its own rate</text>
+    <path class="flow" d="M 260 95 C 320 50 400 50 460 95" marker-end="url(#cycle-arrow)" />
+    <path class="flow" d="M 460 135 C 400 180 320 180 260 135" marker-end="url(#cycle-arrow)" />
+    <text class="flow-label" x="360" y="46" text-anchor="middle">Balance tops up</text>
+    <text class="flow-label" x="360" y="198" text-anchor="middle">Balance draws down</text>
+  </svg>
+  <figcaption>The credit cycle</figcaption>
+</figure>
 
 ### The developer portal
 
@@ -50,12 +184,13 @@ The developer portal was rebuilt once the API had real traffic. The first one or
 
 ## Outcome
 
-*Draft — what shipped, and what it changed for clients.*
+The sales gate came out, and the shape of the client base changed with it.
 
-<figure>
-  <img src="/media/self-serve-api.png" alt="The self-serve API dashboard" />
-  <figcaption>Self-serve API dashboard</figcaption>
-</figure>
+- **Thousands of sign-ups since launch in September 2025**, where sales-led intake had meticulously added hundreds of clients, one verified business at a time. An order of magnitude, not a margin.
+- **The existing white-glove clients migrated from `jobs` to `tasks`**, so the accounts that predate self-serve run on the same endpoint as everyone who signed up after it.
+- **A new documentation portal launched**, guides split from reference with a quickstart in front.
+
+Between them they process 300,000 to 500,000 minutes of audio in an average week — 5,000 to 8,300 hours.
 
 <figure>
   <img src="/media/audioshake-api-docs.png" alt="The rebuilt API reference, showing the Create Task endpoint" />
@@ -65,5 +200,3 @@ The developer portal was rebuilt once the API had real traffic. The first one or
 ## Reflection
 
 The portal rebuild was the sharper lesson. For an API, documentation *is* the interface, and the first version was organised around what we wanted to say about ourselves. Measuring it by how fast someone reaches their first successful call changed what belonged on the landing page.
-
-*Draft — what you'd add about the API change itself.*
