@@ -25,7 +25,7 @@ The goal we set: be the standard for simplicity, consistency and ease of use in 
 
 ### Client persona
 
-We were building for someone already in the inbox — the developers who had been emailing to ask for API access.
+We were building for potential enterprise customers as well as explicit non-enterprise customers.
 
 - **Quick trial user.** Prefers self-serve onboarding; wants to trial independently, without a support interaction.
 - **Usage level.** Low-to-medium volume. Occasional calls or small-scale batch jobs, not bulk processing.
@@ -45,7 +45,6 @@ We were building for someone already in the inbox — the developers who had bee
 - `POST /tasks` takes one media source plus up to 20 model targets, each naming a model and an output format
 - A source can be a public HTTPS URL, an `s3://` or `gs://` URI paired with a storage integration, or an `assetId` from a previous upload
 - Custom storage integrations let a client read inputs from, and write outputs to, their own S3 or GCS bucket
-- Webhooks, rate limits and task statistics are part of the documented surface
 
 ### Payload changes
 
@@ -85,20 +84,18 @@ We were building for someone already in the inbox — the developers who had bee
 </div>
 </div>
 
-- **n stems per request.** A v1 body named a single stem, so drums, vocals and instrumental were three separate jobs. A v2 `targets` array takes up to 20, each naming its own model and output formats.
+- **n stems per request.** A v1 body named a single stem, so drums, vocals and instrumental were three separate jobs. A v2 `targets` array takes up to 20, each naming its own model and output formats. In v2 clients were able to make multi-target executions.
 - **The source in the payload.** v1 took an `assetId`, so every job was preceded by an upload round trip. v2 takes the media URL directly, and an `assetId` only when a client wants to reuse something already uploaded.
 - **Rules that belong to the target.** Each model accepts different options. v1 carried them in one freeform `metadata` object shared by the whole job, so a request could be padded with fields that did not apply to the stem being asked for. In v2 the options sit on the target, next to the model they belong to.
 
 ### The dashboard
-
-The GUI the goals called for. Six pages behind a sign-in, covering everything that used to be an email to sales — an account, a key, a view of what you have run, and a way to pay for more.
 
 - **Overview** opens on the first call rather than on the product: a ready-to-paste `curl`, a Create API key button, and this month's task count and minutes processed.
 - **Tasks** lists every job submitted through the API, newest first, filterable by processing, complete and failed, with model targets, credits, duration and status on each row. This is the execution count v1 clients could not see.
 - **API keys** are self-issued. The full value is shown once at creation, and clients revoke their own.
 - **Usage** charts minutes processed and targets run across a date range, filtered by key, with totals and the top model alongside.
 - **Billing** holds the credit balance, credit purchase in fixed tiers, saved payment methods and auto top-up. Raising your own limit stops being a conversation; enterprise and bulk stay one, deliberately.
-- **Settings** carries the webhook URL and storage integrations, so results can be written straight into a client's own S3 or GCS bucket.
+- **Settings**
 
 <figure>
   <img src="/media/self-serve-api.png" alt="The dashboard Overview page, with a quickstart curl command, a Create API key button and usage totals" />
@@ -138,7 +135,7 @@ The GUI the goals called for. Six pages behind a sign-in, covering everything th
 
 Self-serve only works if paying is part of the product, so Stripe sits behind the Billing page. A client buys a block of credits and spends them by calling the API, and each model target draws the balance down at its own rate — a transcription and a four-stem separation do not cost the same.
 
-At launch, buying them was exclusively a dashboard action. There is no billing endpoint, so the GUI is what stands between a new account and a running job.
+At launch, buying them was exclusively a dashboard action.
 
 <figure>
   <svg class="lifecycle" viewBox="0 0 720 210" role="img" aria-labelledby="credit-cycle-title credit-cycle-desc">
